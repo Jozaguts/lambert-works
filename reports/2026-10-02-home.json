@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "url": "https://lambertworks.us/",
+    "host": "lambertworks.us",
+    "generated_at": "2026-10-02T04:49:43",
+    "days": 28,
+    "windows": {
+      "ga4_current": [
+        "2026-09-04",
+        "2026-10-01"
+      ],
+      "ga4_previous": [
+        "2026-08-07",
+        "2026-09-03"
+      ],
+      "gsc_current": [
+        "2026-09-02",
+        "2026-09-29"
+      ],
+      "gsc_previous": [
+        "2026-08-05",
+        "2026-09-01"
+      ]
+    }
+  },
+  "live": {
+    "status": "ok",
+    "seconds": 0.4,
+    "data": {
+      "status_code": 200,
+      "final_url": "https://lambertworks.us/",
+      "redirects": [],
+      "response_seconds": 0.21,
+      "html_bytes": 72973,
+      "x_robots_tag": null,
+      "title": "Handyman in Plymouth Meeting, PA | LambertWorks",
+      "title_length": 47,
+      "meta_description": "Local handyman for drywall repair, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Free estimate â call today.",
+      "meta_description_length": 150,
+      "meta_robots": null,
+      "canonical": "https://lambertworks.us/",
+      "canonical_matches_url": true,
+      "hreflang": [],
+      "og": {
+        "title": "Handyman in Plymouth Meeting, PA | LambertWorks",
+        "description": "Local handyman for drywall repair, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Free estimate â call today.",
+        "image": "https://lambertworks.us/og-social.jpg",
+        "url": "https://lambertworks.us/"
+      },
+      "json_ld_types": [
+        "HomeAndConstructionBusiness"
+      ],
+      "h1": [
+        "Handyman in Plymouth Meeting, PA"
+      ],
+      "ga4_ids_in_html": [
+        "G-20260401",
+        "G-670S7XVRPK"
+      ],
+      "umami_in_html": [],
+      "umami_website_id_matches": null,
+      "in_sitemap": {
+        "found": true,
+        "sitemap": "https://lambertworks.us/sitemap.xml"
+      }
+    }
+  },
+  "gsc": {
+    "status": "skipped",
+    "reason": "--skip"
+  },
+  "ga4": {
+    "status": "skipped",
+    "reason": "--skip"
+  },
+  "umami": {
+    "status": "skipped",
+    "reason": "umami.share_id not configured"
+  },
+  "psi": {
+    "status": "ok",
+    "seconds": 29.8,
+    "data": {
+      "mobile": {
+        "scores": {
+          "performance": 0.77,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "metrics": {
+          "first-contentful-paint": "2.9 s",
+          "largest-contentful-paint": "4.4 s",
+          "cumulative-layout-shift": "0",
+          "total-blocking-time": "50 ms",
+          "speed-index": "4.7 s",
+          "server-response-time": "Root document took 40 ms"
+        },
+        "lcp_element": null,
+        "failing_audits": [
+          {
+            "id": "network-dependency-tree-insight",
+            "title": "Network dependency tree",
+            "score": 0,
+            "display": null
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0,
+            "display": "Est savings of 75 KiB"
+          },
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "score": 0,
+            "display": "Est savings of 116 KiB"
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render-blocking requests",
+            "score": 0,
+            "display": "Est savings of 300 ms"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.4,
+            "display": "4.4 s"
+          },
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.53,
+            "display": "2.9 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.68,
+            "display": "4.7 s"
+          },
+          {
+            "id": "interactive",
+            "title": "Time to Interactive",
+            "score": 0.84,
+            "display": "4.4 s"
+          }
+        ],
+        "field_url": null
+      },
+      "desktop": {
+        "scores": {
+          "performance": 0.98,
+          "accessibility": 1,
+          "best-practices": 1,
+          "seo": 1
+        },
+        "metrics": {
+          "first-contentful-paint": "0.8 s",
+          "largest-contentful-paint": "1.0 s",
+          "cumulative-layout-shift": "0",
+          "total-blocking-time": "20 ms",
+          "speed-index": "0.8 s",
+          "server-response-time": "Root document took 50 ms"
+        },
+        "lcp_element": null,
+        "failing_audits": [
+          {
+            "id": "unused-javascript",
+            "title": "Reduce unused JavaScript",
+            "score": 0,
+            "display": "Est savings of 115 KiB"
+          },
+          {
+            "id": "render-blocking-insight",
+            "title": "Render-blocking requests",
+            "score": 0,
+            "display": "Est savings of 80 ms"
+          },
+          {
+            "id": "network-dependency-tree-insight",
+            "title": "Network dependency tree",
+            "score": 0,
+            "display": null
+          },
+          {
+            "id": "image-delivery-insight",
+            "title": "Improve image delivery",
+            "score": 0.5,
+            "display": "Est savings of 193 KiB"
+          }
+        ],
+        "field_url": null
+      }
+    }
+  },
+  "crux": {
+    "status": "skipped",
+    "reason": "--skip"
+  },
+  "repo": {
+    "status": "skipped",
+    "reason": "repo / events_source not configured"
+  }
+}
