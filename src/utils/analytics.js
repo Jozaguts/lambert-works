@@ -26,3 +26,17 @@ export const trackLead = (method, params = {}) => {
 export const trackContactClick = (method, params = {}) => {
   trackEvent("contact_click", { contact_method: method, ...params });
 };
+
+export const trackEstimateNavigation = (href, pageUrl) => {
+  if (!href) return;
+  let destination;
+  let current;
+  try {
+    current = new URL(pageUrl);
+    destination = new URL(href, current);
+  } catch {
+    return;
+  }
+  if (destination.origin !== current.origin || destination.pathname !== "/" || destination.hash !== "#contact") return;
+  trackEvent("estimate_start", { placement: "contact_anchor" });
+};

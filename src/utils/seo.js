@@ -1,7 +1,7 @@
 import images from "../data/images.json" with { type: "json" };
 
 export const homeTitle = "Handyman in Plymouth Meeting, PA | LambertWorks";
-export const homeDescription = "Local handyman for drywall repair, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Free estimate — call today.";
+export const homeDescription = "Drywall, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Send your repair list for a free estimate by email.";
 const siteUrl = "https://lambertworks.us";
 
 export function getPageSeo(post) {

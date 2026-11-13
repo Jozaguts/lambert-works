@@ -4,6 +4,7 @@ const rolesData = [
   {
     id: 1,
     title: "Honey-Do List Repairs",
+    href: "/blog/handyman-plymouth-meeting-pa/",
     description: "Bundle drywall patches, loose trim, paint touch-ups, shelves, door fixes, and small repairs into one visit.",
   },
   {
@@ -19,6 +20,7 @@ const rolesData = [
   {
     id: 4,
     title: "Basement Remodeling",
+    href: "/blog/basement-remodeling-plymouth-meeting-pa/",
     description: "Turn unfinished or outdated basements into usable, comfortable space.",
   },
   {
@@ -35,6 +37,7 @@ const rolesData = [
   {
     id: 7,
     title: "Patios & Outdoor Areas",
+    href: "/blog/deck-patio-repair-whitemarsh-conshohocken/",
     description: "Patio improvements, seating areas, exterior fixes, and outdoor surfaces.",
   },
 ];

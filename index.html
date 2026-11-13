@@ -2,20 +2,52 @@
 <html lang="en">
 
 <head>
-    <!-- Load production analytics only on the public business domain. -->
+    <meta charset="UTF-8" />
+    <!-- Queue analytics immediately; keep its download off the initial render path. -->
     <script>
         if (["lambertworks.us", "www.lambertworks.us"].includes(window.location.hostname)) {
+            let started = false;
+            let deadline;
+            let deferred;
+            let idle;
+            const loadGoogleTag = () => {
+                if (started) return;
+                started = true;
+                window.clearTimeout(deadline);
+                window.clearTimeout(deferred);
+                if (idle !== undefined) window.cancelIdleCallback(idle);
+                window.removeEventListener("load", scheduleGoogleTag);
+                document.removeEventListener("visibilitychange", onVisibilityChange);
+                const googleTag = document.createElement("script");
+                googleTag.async = true;
+                googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-670S7XVRPK";
+                document.head.appendChild(googleTag);
+            };
+            const scheduleGoogleTag = () => {
+                if (started) return;
+                if (window.requestIdleCallback) {
+                    idle = window.requestIdleCallback(loadGoogleTag, { timeout: 1500 });
+                } else {
+                    deferred = window.setTimeout(loadGoogleTag, 1500);
+                }
+            };
+            const onVisibilityChange = () => {
+                if (document.visibilityState === "hidden") loadGoogleTag();
+            };
             window.dataLayer = window.dataLayer || [];
-            window.gtag = function () { window.dataLayer.push(arguments); };
+            window.gtag = function () {
+                window.dataLayer.push(arguments);
+                // A contact interaction must not wait for the deferred download.
+                if (arguments[0] === "event") loadGoogleTag();
+            };
             window.gtag("js", new Date());
             window.gtag("config", "G-670S7XVRPK");
-            const googleTag = document.createElement("script");
-            googleTag.async = true;
-            googleTag.src = "https://www.googletagmanager.com/gtag/js?id=G-670S7XVRPK";
-            document.head.appendChild(googleTag);
+            deadline = window.setTimeout(loadGoogleTag, 4000);
+            document.addEventListener("visibilitychange", onVisibilityChange);
+            if (document.readyState === "complete") scheduleGoogleTag();
+            else window.addEventListener("load", scheduleGoogleTag, { once: true });
         }
     </script>
-    <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" class="rounded-b-4xl w-8 text-white" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="canonical" href="https://lambertworks.us/" />
@@ -24,7 +56,7 @@
 
     <title>Handyman in Plymouth Meeting, PA | LambertWorks</title>
     <meta name="description"
-          content="Local handyman for drywall repair, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Free estimate — call today." />
+          content="Drywall, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Send your repair list for a free estimate by email." />
     <meta name="keywords"
           content="honey do list handyman Plymouth Meeting PA, handyman Plymouth Meeting PA, home repair Plymouth Meeting PA, handyman near Blue Bell PA, handyman near Skippack PA, local handyman Montgomery County PA, drywall repair Plymouth Meeting, painting services, carpentry services, basement remodeling, patio repair, residential handyman, home improvement contractor" />
     <meta name="author" content="LambertWorks" />
@@ -33,7 +65,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://lambertworks.us/" />
     <meta property="og:title" content="Handyman in Plymouth Meeting, PA | LambertWorks" />
-    <meta property="og:description" content="Local handyman for drywall repair, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Free estimate — call today." />
+    <meta property="og:description" content="Drywall, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Send your repair list for a free estimate by email." />
     <meta property="og:image" content="https://lambertworks.us/og-social.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -42,7 +74,7 @@
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Handyman in Plymouth Meeting, PA | LambertWorks" />
-    <meta name="twitter:description" content="Local handyman for drywall repair, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Free estimate — call today." />
+    <meta name="twitter:description" content="Drywall, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Send your repair list for a free estimate by email." />
     <meta name="twitter:image" content="https://lambertworks.us/og-social.jpg" />
     <meta name="twitter:image:alt" content="LambertWorks — Honey-Do List Handyman in Plymouth Meeting, PA" />
 

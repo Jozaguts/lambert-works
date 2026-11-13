@@ -25,7 +25,7 @@ const faqItems = [
     icon: faLocationDot,
     question: "What areas do you serve?",
     answer:
-      "LambertWorks serves Plymouth Meeting, Blue Bell, Skippack, Whitemarsh Township, Conshohocken, Lafayette Hill, Norristown, and nearby Montgomery County, PA.",
+      "Our main service area is Plymouth Meeting, Blue Bell and Skippack, PA. For a nearby town, email your location and repair list to ask about availability before making plans.",
   },
   {
     icon: faHammer,
@@ -43,7 +43,7 @@ const faqItems = [
     icon: faEnvelopeOpenText,
     question: "How do I start?",
     answer:
-      "Send your project details through the form or email hello@lambertworks.us. Include your location, timing, project type, and a short repair list so the next step is clear.",
+      "Use the form to prepare an email, or write to hello@lambertworks.us directly. Include your town, preferred timing and repair list. The form opens your email app; you still need to send the message there. You can attach photos before sending.",
   },
 ];
 

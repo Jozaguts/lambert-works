@@ -83,3 +83,93 @@ test("local preview does not send visits to production GA4", async ({ page }) =>
   expect(await page.evaluate(() => typeof window.gtag)).toBe("undefined");
   expect(requests).toEqual([]);
 });
+
+async function captureAnalytics(page) {
+  await page.addInitScript(() => {
+    window.__analyticsEvents = JSON.parse(sessionStorage.getItem("testAnalytics") || "[]");
+    window.gtag = (...args) => {
+      window.__analyticsEvents.push(args);
+      sessionStorage.setItem("testAnalytics", JSON.stringify(window.__analyticsEvents));
+    };
+  });
+}
+
+test("service discovery and email instructions match the local landing", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#introduction")).toContainText("Plymouth Meeting, Blue Bell and Skippack, PA");
+  await expect(page.locator("#introduction")).toContainText("Drywall, painting, carpentry and home repairs");
+  const servicesLink = page.getByRole("link", { name: "See Repair Services", exact: true });
+  await expect(servicesLink).toHaveAttribute("href", "#services");
+  await servicesLink.click();
+  await expect(page.locator("#services")).toBeInViewport();
+  await page.locator('#services a[href="/blog/handyman-plymouth-meeting-pa/"]').click();
+  await expect(page).toHaveTitle("Honey-Do List Repairs in Plymouth Meeting, PA | LambertWorks");
+  await page.goto("/#contact");
+  await expect(page.locator("#contact")).toContainText("opens your email app");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test("home and article contact links track estimate intent without a conversion", async ({ page }) => {
+  await captureAnalytics(page);
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start My Repair List", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.__analyticsEvents)).toEqual([
+    ["event", "estimate_start", { placement: "contact_anchor" }],
+  ]);
+  await page.goto("/blog/drywall-repair-plymouth-meeting-pa/");
+  await page.getByRole("link", { name: "Request Estimate", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => window.__analyticsEvents.filter((event) => event[1] === "estimate_start").length)).toBe(2);
+  expect(await page.evaluate(() => window.__analyticsEvents.some((event) => event[1] === "generate_lead"))).toBe(false);
+});
+
+test("only a valid estimate form records lead intent without personal data", async ({ page }) => {
+  await captureAnalytics(page);
+  await page.goto("/#contact");
+  const submit = page.getByRole("button", { name: "Request My Free Estimate" });
+  await submit.click();
+  expect(await page.evaluate(() => window.__analyticsEvents.some((event) => event[1] === "generate_lead"))).toBe(false);
+  await page.getByRole("textbox", { name: "Name", exact: true }).fill("Private Test Name");
+  await page.getByRole("textbox", { name: "Email", exact: true }).fill("private@example.com");
+  await page.getByRole("textbox", { name: "Location", exact: true }).fill("Private Test Address");
+  await page.getByRole("textbox", { name: "Preferred timing", exact: true }).fill("Private Test Timing");
+  await page.getByRole("textbox", { name: "Project type", exact: true }).fill("DRYWALL REPAIR");
+  await page.getByRole("textbox", { name: "Project details", exact: true }).fill("Private Test Details");
+  await submit.click();
+  await expect.poll(() => page.evaluate(() => window.__analyticsEvents.filter((event) => event[1] === "generate_lead").length)).toBe(1);
+  const events = await page.evaluate(() => window.__analyticsEvents);
+  expect(events.find((event) => event[1] === "generate_lead")[2]).toEqual({
+    currency: "USD", transport_type: "beacon", value: 0, lead_method: "contact_form", project_type: "DRYWALL REPAIR",
+  });
+  expect(JSON.stringify(events)).not.toMatch(/Private Test|private@example.com/);
+});
+
+test("mobile visitors see the service and estimate action before the hero image", async ({ page }) => {
+  await page.goto("/");
+  const heading = page.locator("#introduction h1");
+  const action = page.getByRole("link", { name: "Start My Repair List", exact: true });
+  const image = page.locator('#introduction img[fetchpriority="high"]');
+  await expect(heading).toBeInViewport();
+  await expect(action).toBeInViewport();
+  const headingBox = await heading.boundingBox();
+  const imageBox = await image.boundingBox();
+  expect(headingBox.y).toBeLessThan(imageBox.y);
+  const actionBox = await action.boundingBox();
+  const servicesBox = await page.getByRole("link", { name: "See Repair Services", exact: true }).boundingBox();
+  expect(servicesBox.y - actionBox.y - actionBox.height).toBeGreaterThanOrEqual(8);
+});
+
+test("existing drywall guide explains estimate photos, finish limits and cited guidance", async ({ page }) => {
+  await page.goto("/blog/drywall-repair-plymouth-meeting-pa/");
+  await expect(page).toHaveTitle("Drywall Repair Near Plymouth Meeting, PA | LambertWorks");
+  await expect(page.getByRole("heading", { name: "How to share photos for a drywall estimate" })).toBeVisible();
+  await expect(page.locator("article")).toContainText("in normal lighting");
+  await expect(page.locator("article")).toContainText("Write “unknown” instead of guessing at the cause.");
+  await expect(page.locator("article")).toContainText("leftover paint label or container");
+  await expect(page.locator("article")).toContainText("Photos describe visible conditions; they do not diagnose the cause");
+  for (const name of ["USG:", "Sherwin-Williams:", "Gypsum Association:"]) {
+    const source = page.getByRole("link", { name: new RegExp(name) });
+    await expect(source).toHaveAttribute("target", "_blank");
+    await expect(source).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await expect(page.locator("article")).toContainText("The contact form prepares an email");
+});

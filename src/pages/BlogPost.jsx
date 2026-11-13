@@ -95,6 +95,23 @@ const BlogPost = () => {
                   <p className="mt-3 text-[16px] leading-7 text-gray-700">
                     {section.body}
                   </p>
+                  {section.checklist?.length ? (
+                    <ul className="mt-3 list-disc space-y-2 pl-6 text-[15px] leading-7 text-gray-700">
+                      {section.checklist.map((item) => <li key={item}>{item}</li>)}
+                    </ul>
+                  ) : null}
+                  {section.note ? (
+                    <p className="mt-3 text-[15px] leading-7 text-gray-700">{section.note}</p>
+                  ) : null}
+                  {section.sources?.length ? (
+                    <ul className="mt-3 space-y-2 text-[14px] leading-6 text-gray-600">
+                      {section.sources.map((source) => (
+                        <li key={source.href}>
+                          Guidance: <a className="underline underline-offset-4" href={source.href} target="_blank" rel="noopener noreferrer">{source.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </section>
               ))}
 
@@ -153,9 +170,7 @@ const BlogPost = () => {
                   Request a local estimate
                 </h2>
                 <p className="mt-3 text-[16px] leading-7 text-gray-700">
-                  LambertWorks is based near Plymouth Meeting, PA 19462, serving
-                  Blue Bell, Skippack, and Montgomery County. Share the repair,
-                  room, or outdoor area you need reviewed and get a practical next step.
+                  This guide focuses on drywall repair in Plymouth Meeting, Blue Bell, and Skippack. To request an estimate, share your town and the details above. The contact form prepares an email; review it, attach any photos, and send it from your email app.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a className="btn btn-primary" href="/#contact">

@@ -76,24 +76,23 @@ export const blogPosts = [
   {
     id: 2,
     datePublished: "2026-05-09",
-    dateModified: "2026-06-12",
+    dateModified: "2026-11-12",
     slug: "drywall-repair-plymouth-meeting-pa",
     image: drywallRepair,
     category: "Drywall Repair",
     title: "Drywall Repair Near Plymouth Meeting, PA: Patch and Paint Prep",
     seoTitle: "Drywall Repair Near Plymouth Meeting, PA | LambertWorks",
     metaDescription:
-      "Drywall repair in Plymouth Meeting, Conshohocken and Lafayette Hill, PA. Patching, sanding and paint prep by LambertWorks. Free estimate — call today.",
+      "Preparing for drywall repair in Plymouth Meeting, PA? Learn which photos and details can help explain the damage before an email estimate.",
     excerpt:
-      "Wall damage is rarely just a hole. Learn how drywall patches, sanding, primer, paint prep, and nearby trim repairs fit into a clean estimate.",
+      "Learn how lighting, texture, paint details, and wall condition inform a drywall repair estimate in Plymouth Meeting, PA.",
     primaryKeyword: "drywall repair Plymouth Meeting PA",
     keywords: [
       "drywall repair Plymouth Meeting PA",
       "sheetrock repair Plymouth Meeting PA",
       "wall repair Plymouth Meeting PA",
       "drywall patch and paint Plymouth Meeting",
-      "drywall patch repair Montgomery County",
-      "drywall repair near Blue Bell PA",
+      "drywall patch and paint prep Plymouth Meeting",
       "drywall repair near Skippack PA",
       "drywall sanding and paint prep",
       "nail pop repair",
@@ -111,11 +110,15 @@ export const blogPosts = [
       },
       {
         question: "Will the patch still show after painting?",
-        answer: "The finished result depends on patching, sanding, surface blending, primer, lighting, and paint match. A rushed patch can still show when light hits the wall. LambertWorks focuses on clean, paint-ready repair rather than making unrealistic invisible-patch guarantees.",
+        answer: "A close paint color does not guarantee an invisible touch-up. Lighting, surface texture, paint sheen, and application also affect how a repair looks. If you have leftover paint or its label, share the known product and sheen; those details help identify what was used but cannot guarantee a match.",
+      },
+      {
+        question: "What photos should I include with a drywall estimate request?",
+        answer: "If you can take them safely, include a close-up and a wider room view of the wall or ceiling in normal lighting. Mention when you first noticed the damage, whether it changed or returned, and any known leak history. Photos describe visible conditions; they do not diagnose the cause or show what is behind the wall.",
       },
       {
         question: "Can drywall repair be grouped with other small repairs?",
-        answer: "Yes. Many homeowners have drywall patches alongside baseboard gaps, caulking, paint touch-ups, door adjustments, shelving, or basement finishing details. Grouping the work can make the estimate more useful and reduce repeat scheduling.",
+        answer: "List any related work you want considered alongside the drywall repair. Ask for each item to be confirmed in the estimate before work begins.",
       },
     ],
     sections: [
@@ -125,7 +128,7 @@ export const blogPosts = [
       },
       {
         heading: "Common wall problems in Plymouth Meeting and nearby homes",
-        body: "Homeowners often request help with nail pops, dents, doorknob holes, cracks at seams or corners, old anchor holes, outlet openings, ceiling patches, and basement wall damage. The right repair starts by reviewing the wall condition, the size of the damaged area, and whether the final finish needs primer, paint, or nearby trim touch-ups.",
+        body: "Drywall damage can include nail pops, dents, doorknob holes, cracks at seams or corners, old anchor holes, ceiling patches, and basement wall marks. Describing the room and approximate size helps explain what is visible; it does not establish why the damage happened or what is behind the surface.",
       },
       {
         heading: "Patch, sand, and prepare the wall for paint",
@@ -133,19 +136,43 @@ export const blogPosts = [
       },
       {
         heading: "When to patch and when to review a larger area",
-        body: "Small isolated holes, dents, and nail pops can often be patched without replacing a full wall. Larger soft, wet, crumbling, or repeatedly cracked areas need a closer look before the right approach is clear. If there is active moisture, a leak, or possible mold, that source should be addressed before cosmetic drywall repair.",
+        body: "Small isolated holes, dents, and nail pops may need a different review from larger, soft, wet, crumbling, or repeatedly cracked areas. If damage is active or recurring, note what you know about leaks and when it happened. A photograph cannot identify the water source, confirm hidden conditions, or determine whether a board should be replaced. For suspected mold, asbestos-containing materials, electrical involvement, or structural movement, seek a qualified assessment rather than opening or disturbing the wall.",
+        sources: [
+          {
+            label: "Gypsum Association: assessing water damage to gypsum board",
+            href: "https://gypsumpublications.com/product/assessing-water-damage-to-gypsum-board-ga-231-2025-pdf-download/",
+          },
+        ],
       },
       {
         heading: "How drywall repair connects to paint, trim, and basement work",
-        body: "Drywall work often connects to paint touch-ups, trim repairs, caulking, basement finishing, and broader honey-do list projects. If you are already planning interior painting, basement upgrades, or a repair list, it is smart to address wall patches before the final finish goes on.",
+        body: "If your repair list also includes paint touch-ups, trim, caulking, or basement finishing, mention those items when you request an estimate. Agree on the scope before work begins; this guide does not promise that every repair or finish option is available for every project.",
       },
       {
-        heading: "What to send before requesting an estimate",
-        body: "Send your town or neighborhood, one close-up photo, one wider room photo, the approximate size of the damaged area, and whether it is a wall or ceiling. Also mention whether the damage came from moisture, whether the source has been fixed, and whether paint, primer, or trim touch-up should be included.",
+        heading: "How to share photos for a drywall estimate",
+        body: "A few details can make your request easier to understand. Share what you can observe and what you already know; leave the cause open if you are unsure. Never open or disturb a wall to take a photo.",
+        checklist: [
+          "Your town, whether the area is a wall or ceiling, and its approximate size.",
+          "A close-up and a wider view of the room in normal lighting. Include windows or nearby lights when practical so the surface can be seen in context.",
+          "Whether the damage changed or returned, when you first noticed it, and any known leak history. Write “unknown” instead of guessing at the cause.",
+          "If available, a photo of the leftover paint label or container, with its known product and sheen. A photo is not a reliable paint-color sample or a guarantee of a match.",
+          "Which finish you want to discuss, such as patch preparation, primer, a touch-up, or painting a larger area. Confirm what is included in the estimate.",
+        ],
+        note: "Photos describe visible damage; they do not diagnose hidden conditions or confirm a moisture source. For suspected mold, asbestos-containing materials, electrical involvement, or structural movement, seek a qualified assessment instead of disturbing the area.",
+        sources: [
+          {
+            label: "USG: finishing and decorating gypsum panels",
+            href: "https://www.usg.com/content/dam/USG_Marketing_Communications/united_states/product_promotional_materials/finished_assets/finishing-decorating-gypsum-panels-white-paper-en-J2010.pdf",
+          },
+          {
+            label: "Sherwin-Williams: factors in paint touch-ups",
+            href: "https://www.sherwin-williams.com/homeowners/how-to/painting/interior-painting-how-tos/caring-for-your-painted-walls/sw-article-tips-for-touch-ups",
+          },
+        ],
       },
       {
-        heading: "Local drywall and sheetrock repair service area",
-        body: "LambertWorks handles drywall and sheetrock repair for homeowners in Plymouth Meeting, Lafayette Hill, Conshohocken, Blue Bell, Skippack, Whitemarsh Township, Norristown, and nearby Montgomery County neighborhoods.",
+        heading: "Ask about drywall repair near Plymouth Meeting",
+        body: "LambertWorks lists Plymouth Meeting, Blue Bell, and Skippack as its main service areas. If your home is in another nearby town, include the location in your email and ask about availability.",
       },
     ],
   },

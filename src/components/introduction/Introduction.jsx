@@ -2,31 +2,11 @@ import ResponsiveImage from "../../components/common/ResponsiveImage";
 import images from "../../data/images.json";
 const person = images["collage.webp"];
 import "./introduction.css";
-import InformationSummary from "./InformationSummary";
-
-// Information summary data
-const informationSummaryData = [
-  {
-    id: 1,
-    title: "Years on the Job",
-    description: "10+",
-  },
-  {
-    id: 2,
-    title: "Honey-Do Lists",
-    description: "250+",
-  },
-  {
-    id: 3,
-    title: "Local Clients",
-    description: "100+",
-  },
-];
 
 const Introduction = () => {
   return (
     <div
-      className="flex max-lg:flex-col-reverse sm:justify-between items-center pt-10 lg:pt-31.5 lg:mb-27.5 max-xl:gap-2 p-2 max-xxl:px-4"
+      className="flex max-lg:flex-col sm:justify-between items-center pt-10 lg:pt-31.5 lg:mb-27.5 max-xl:gap-2 p-2 max-xxl:px-4"
       id="introduction"
     >
       <div className="w-full flex flex-col justify-between max-lg:text-center">
@@ -35,12 +15,12 @@ const Introduction = () => {
             Handyman in Plymouth Meeting, PA
           </h1>
           <p className="text-xs xxs:text-lg lg:text-[18px] my-6">
-            Send the repair list you keep putting off. LambertWorks helps homeowners near <span className="bg-highlight">Plymouth Meeting, Blue Bell, and Skippack, PA</span> get clear estimates and clean, finished work for drywall, paint, trim, patios, installs, and practical home fixes.
+            Drywall, painting, carpentry and home repairs for homeowners in <span className="bg-highlight">Plymouth Meeting, Blue Bell and Skippack, PA</span>. Send your repair list and town to request a free estimate by email.
           </p>
           <p className="mb-5 text-sm text-soft-dark">
-            Need wall patches or paint prep? <a className="font-semibold text-primary-dark underline underline-offset-4" href="/blog/drywall-repair-plymouth-meeting-pa/">Drywall repair in Plymouth Meeting</a>, Conshohocken, Lafayette Hill and Norristown.
+            Planning wall patches or paint prep? Read our <a className="font-semibold text-primary-dark underline underline-offset-4" href="/blog/drywall-repair-plymouth-meeting-pa/">drywall repair guide</a> before sending your project details.
           </p>
-          <p className="text-center lg:text-start">
+          <p className="flex flex-wrap justify-center lg:justify-start gap-2">
             <a
               className="btn-primary btn btn-xs xxs:btn-lg text-white"
               href="#contact"
@@ -48,19 +28,12 @@ const Introduction = () => {
               Start My Repair List
             </a>
             <a
-                className="btn-secondary ml-2 btn btn-xs xxs:btn-lg text-white"
-                href="#projects"
+                className="btn-secondary btn btn-xs xxs:btn-lg text-white"
+                href="#services"
             >
-              What We Can Handle
+              See Repair Services
             </a>
           </p>
-        </div>
-        <div className="mx-auto lg:mx-0 relative">
-          <div className="grid max-xxs:grid-flow-col grid-cols-3 w-fit mt-10 gap-1">
-            {informationSummaryData.map((item) => (
-              <InformationSummary key={item.id} item={item} />
-            ))}
-          </div>
         </div>
       </div>
       <div

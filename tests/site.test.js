@@ -13,7 +13,7 @@ test("home ships readable content, one H1 and one main without JavaScript", () =
   assert.match(html, /<title>Handyman in Plymouth Meeting, PA \| LambertWorks<\/title>/);
   const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
   assert.ok(description.length <= 160);
-  assert.match(description, /Free estimate/);
+  assert.match(description, /free estimate/i);
   assert.doesNotMatch(html, /unpkg.com\/cally/);
 });
 
@@ -29,6 +29,27 @@ for (const slug of slugs) {
     assert.ok(description.length <= 160);
   });
 }
+
+test("existing drywall guide improves estimate preparation with cited sources", () => {
+  const html = readFileSync("dist/blog/drywall-repair-plymouth-meeting-pa/index.html", "utf8");
+  assert.match(html, /rel="canonical" href="https:\/\/lambertworks\.us\/blog\/drywall-repair-plymouth-meeting-pa\/"/);
+  assert.match(html, /How to share photos for a drywall estimate/);
+  assert.match(html, /in normal lighting/);
+  assert.match(html, /leftover paint label or container/);
+  assert.match(html, /Write “unknown” instead of guessing/);
+  assert.match(html, /photos describe visible conditions; they do not diagnose the cause/i);
+  assert.match(html, /they do not diagnose hidden conditions/);
+  assert.ok(html.includes("finishing-decorating-gypsum-panels-white-paper-en-J2010.pdf"));
+  assert.ok(html.includes("sw-article-tips-for-touch-ups"));
+  assert.ok(html.includes("assessing-water-damage-to-gypsum-board-ga-231-2025-pdf-download"));
+  for (const label of ["USG:", "Sherwin-Williams:", "Gypsum Association:"]) {
+    assert.ok(html.includes("target=\"_blank\" rel=\"noopener noreferrer\">" + label));
+  }
+  const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+  assert.ok(description.length >= 70 && description.length <= 160);
+  assert.doesNotMatch(description, /call today/i);
+  assert.equal(slugs.length, 6);
+});
 
 test("hero uses responsive modern images, explicit dimensions and high priority", () => {
   const html = home();
@@ -91,4 +112,29 @@ test("home and honey-do guide have distinct titles, headings and intent", () => 
 test("global CSS avoids duplicate and unused theme bundles", () => {
   const href = home().match(/href="(\/assets\/index-[^"]+\.css)"/)[1];
   assert.ok(readFileSync(`dist${href}`).byteLength < 80000);
+});
+
+test("local landing explains services, coverage and the actual email contact flow", () => {
+  const html = home();
+  assert.match(html, /Drywall, painting, carpentry and home repairs/);
+  assert.match(html, /Plymouth Meeting, Blue Bell and Skippack, PA/);
+  assert.match(html, /href="#services"[^>]*>\s*See Repair Services/);
+  assert.match(html, /opens your email app/);
+  const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+  assert.match(description, /estimate by email/);
+  assert.doesNotMatch(description, /call today/);
+  assert.ok(description.length >= 70 && description.length <= 160);
+});
+
+test("service links use existing guides rather than duplicate city pages", () => {
+  const services = home().split('id="services"')[1].split('id="faq"')[0];
+  for (const slug of ["handyman-plymouth-meeting-pa", "drywall-repair-plymouth-meeting-pa", "basement-remodeling-plymouth-meeting-pa", "deck-patio-repair-whitemarsh-conshohocken"]) {
+    assert.ok(services.includes(`href="/blog/${slug}/"`), `Missing service guide: ${slug}`);
+  }
+});
+
+test("home does not present unverified hero counts or generic testimonials as proof", () => {
+  const html = home();
+  assert.doesNotMatch(html, /Years on the Job|>250\+</);
+  assert.doesNotMatch(html, /The drywall repair blended in cleanly/);
 });

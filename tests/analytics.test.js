@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { trackContactClick, trackLead, trackEvent } from "../src/utils/analytics.js";
+import { trackContactClick, trackLead, trackEvent, trackEstimateNavigation } from "../src/utils/analytics.js";
 
 test("contact clicks are not conversions and lead payload excludes personal fields", () => {
   const calls = [];
@@ -29,5 +29,25 @@ test("analytics is safe with no browser or provider", () => {
   assert.doesNotThrow(() => trackLead("contact_form"));
   globalThis.window = {};
   assert.doesNotThrow(() => trackEvent("social_click"));
+  delete globalThis.window;
+});
+
+
+test("estimate navigation tracks only same-origin home contact links", () => {
+  const calls = [];
+  globalThis.window = { gtag: (...args) => calls.push(args) };
+  const pageUrl = "https://lambertworks.us/blog/drywall-repair-plymouth-meeting-pa/";
+  for (const href of ["/#contact", "https://lambertworks.us/#contact"]) {
+    trackEstimateNavigation(href, pageUrl);
+  }
+  for (const href of ["#projects", "#contact", "https://example.com/#contact", "mailto:hello@lambertworks.us", "http://[invalid", ""]) {
+    trackEstimateNavigation(href, pageUrl);
+  }
+  trackEstimateNavigation("#contact", "https://lambertworks.us/");
+  assert.equal(calls.length, 3);
+  for (const call of calls) {
+    assert.equal(call[1], "estimate_start");
+    assert.deepEqual(call[2], { placement: "contact_anchor" });
+  }
   delete globalThis.window;
 });

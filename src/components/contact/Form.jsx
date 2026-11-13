@@ -71,7 +71,7 @@ const Form = () => {
   return (
     <div>
       <p className="text-[12px] xs:text-[14px] max-lg:text-center sm:text-lg font-normal text-soft-dark">
-        Share your honey-do list, repair list, room, or exterior area you need help with. Include photos by email if that makes the scope easier to understand.
+        Share your repair list, town and preferred timing. This form opens your email app with the details filled in. Add photos there if helpful, then send the email to hello@lambertworks.us.
       </p>
       <div className="mx-2">
         <form className="flex flex-col gap-4 mt-4" onSubmit={handleSubmit}>
