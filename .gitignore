@@ -33,3 +33,6 @@ test-results/
 research/blog-drafts/
 research/blog-gates/
 research/blog-repurpose/
+
+# gentle-ai skill registry, regenerated on every agent session
+.atl/
