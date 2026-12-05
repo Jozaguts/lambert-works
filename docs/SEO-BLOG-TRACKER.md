@@ -1,0 +1,142 @@
+# SEO Blog Tracker de LambertWorks
+
+**Cadencia:** un item por día, 05:00 America/Mexico_City (cron del sistema, dos horas después del de Futzo) · **Destino:** rama `blog/*` y PR a `main` con revisión humana
+**Runbook que sigue el agente:** `docs/SEO-BLOG-DAILY-RUNBOOK.md` · **Script:** `scripts/blog-daily.sh` (instalado como `~/.local/bin/lambert-blog-daily`) · **Logs:** `~/.local/state/lambert-blog/`
+
+Este archivo se versiona. El script lo lee desde `origin/main` y cada PR lo actualiza, así que un cambio de estado cuenta solo cuando el PR se mergea.
+
+El agente marca un gate solo cuando la herramienta se ejecutó de verdad. Si no se pudo ejecutar, anota `SKIP` con el motivo.
+
+## 1. Auditoría que alimenta la cola (2026-12-04)
+
+Fuentes: Search Console (28 días: 4 nov a 1 dic; 90 días: 3 sep a 1 dic), GA4 (6 nov a 3 dic), PageSpeed y HTML en producción. Las siete URLs del sitemap están indexadas y su canonical coincide con la de Google.
+
+| Página | Impresiones 28 d (previo) | Clics 28 d (previo) | Posición 28 d (previa) |
+|---|---|---|---|
+| `/` | 163 (132) | 3 (5) | 16.8 (12.6) |
+| `/blog/basement-remodeling-plymouth-meeting-pa/` | 396 (192) | 0 (1) | 18.2 (24.4) |
+| `/blog/wood-deck-staining-plymouth-meeting-pa/` | 190 (106) | 0 (0) | 9.1 (14.2) |
+| `/blog/deck-patio-repair-whitemarsh-conshohocken/` | 116 (143) | 0 (0) | 11.9 (11.5) |
+| `/blog/drywall-repair-plymouth-meeting-pa/` | 59 (63) | 0 (0) | 29.1 (28.3) |
+| `/blog/handyman-plymouth-meeting-pa/` | 27 (29) | 0 (0) | 30.6 (23.6) |
+| `/blog/basement-ceiling-painting-plymouth-meeting-pa/` | 12 (11) | 0 (0) | 36.3 (12.8) |
+
+La muestra es pequeña. Sirve para ordenar prioridades, no para probar causas.
+
+### Hallazgos que el blog puede corregir
+
+| # | Hallazgo | Evidencia | Item |
+|---|---|---|---|
+| H1 | Todos los posts cierran con "This guide focuses on drywall repair…" | Texto fijo en `src/pages/BlogPost.jsx`; visto en producción en el post de teñido de decks | Q01 |
+| H2 | El `alt` del hero presenta cualquier foto como "project by LambertWorks" | Texto fijo en `src/pages/BlogPost.jsx`; la procedencia de algunas fotos no está confirmada | Q01 |
+| H3 | El sitemap no tiene `lastmod` y se edita a mano | `public/sitemap.xml` | Q01 |
+| H4 | `/blog/` responde 403; no hay índice de guías | `curl` a producción | Q02 |
+| H5 | Páginas cerca de la primera página sin clics | Tabla anterior | Q03 a Q06 |
+| H6 | Servicios publicados en la home sin guía propia: carpintería, pintura, concreto | `src/components/profession/Profession.jsx` | Q07 a Q09 |
+
+### Hallazgos fuera del alcance del agente (los resuelve una persona)
+
+- Cualquier URL inexistente responde 200 con el contenido de la home (soft 404). Se corrige en nginx.
+- `https://www.lambertworks.us/` responde 200 en lugar de redirigir al dominio sin `www`. La canonical lo mitiga. Se corrige en nginx.
+- LCP móvil de la home: 3.7 s en laboratorio (objetivo: 2.5 s o menos).
+
+## 2. Keywords y decisión
+
+Impresiones y posición: Search Console, 90 días, salvo que se indique otra ventana.
+
+| Keyword | Impresiones | Posición | Acción | Item |
+|---|---|---|---|---|
+| deck staining plymouth meeting | 64 | 8.3 | Mejorar guía | Q03 |
+| deck staining in plymouth meeting pa | 48 | 2.9 | Mejorar guía | Q03 |
+| deck staining in conshohocken pa / conshohocken | 41 / 39 | 7.8 / 14.0 | Mejorar guía, sin página por ciudad | Q03 |
+| deck repair | 174 | 13.0 | Mejorar guía | Q04 |
+| deck repair near me | 130 | 11.3 | Mejorar guía | Q04 |
+| patio repair near me | 13 | 8.8 | Mejorar guía | Q04 |
+| basement wall repair plymouth meeting pa | 69 | 7.7 | Mejorar guía | Q05 |
+| basement remodeling plymouth meeting | 7 | 4.9 | Mejorar guía | Q05 |
+| handyman plymouth meeting pa | 14 | 15.3 | Mejorar guía sin competir con la home | Q06 |
+| home repair plymouth meeting pa | 19 | 23.4 | Mejorar guía | Q06 |
+| carpenter plymouth meeting pa | 31 (home 19, guía honey-do 12) | 26.4 / 42.4 | Guía nueva | Q07 |
+| interior painting plymouth meeting pa | Sin datos | — | Guía nueva: servicio publicado sin página | Q08 |
+| concrete porch repair near me | 19 (31 may a 14 sep) | 17.7 | Guía nueva | Q09 |
+| drywall repair plymouth meeting pa | 30 en la home, 12 en la guía | 4.8 / 11.6 | Mejorar cuando haya 28 días de datos tras el cambio del 13 nov | Q10 |
+| basement painting plymouth | 1 | 5.0 | Mejorar guía | Q11 |
+| basement waterproofing / wall stabilization / leak repair / drainage / foundation… | Varias | — | **Sin post.** No son servicios de LambertWorks | — |
+| basement walkout door, egress | 37 / 6 | — | **Sin post.** Servicio no confirmado por el propietario | — |
+| bathroom remodeling in plymouth meeting | 2 | 34.5 | **Sin post.** Servicio no confirmado | — |
+| Páginas por ciudad (Blue Bell, Skippack, Norristown…) | — | — | **Sin post.** Serían páginas casi idénticas | — |
+
+## 3. Cola
+
+Estados: `PENDING` · `DONE` (se escribe en el PR y vale al mergear) · `BLOCKED` (requiere una persona) · `SKIPPED` (descartado).
+
+El script toma el primer item `PENDING` cuya fecha sea hoy o anterior. No arranca mientras haya un PR `blog/*` abierto. Si se cierra un PR sin mergear, el item se reintenta una vez; para descartarlo, cambiar su estado a `SKIPPED` en `main`.
+
+| ID | Desde | Tipo | Slug | Objetivo | Estado |
+|---|---|---|---|---|---|
+| Q01 | 2026-12-05 | Técnico | todos los posts | H1, H2 y H3: CTA y `alt` por post, `lastmod` en el sitemap | PENDING |
+| Q02 | 2026-12-06 | Técnico | `/blog/` | H4: índice de guías prerenderizado, en el sitemap y enlazado | PENDING |
+| Q03 | 2026-12-07 | Mejora | `wood-deck-staining-plymouth-meeting-pa` | deck staining plymouth meeting | PENDING |
+| Q04 | 2026-12-08 | Mejora | `deck-patio-repair-whitemarsh-conshohocken` | deck repair near me, deck repair, patio repair near me | PENDING |
+| Q05 | 2026-12-09 | Mejora | `basement-remodeling-plymouth-meeting-pa` | basement wall repair plymouth meeting pa, basement remodeling plymouth meeting | PENDING |
+| Q06 | 2026-12-10 | Mejora | `handyman-plymouth-meeting-pa` | home repair plymouth meeting pa, honey do list handyman | PENDING |
+| Q07 | 2026-12-11 | Nuevo | `trim-carpentry-repair-plymouth-meeting-pa` | carpenter plymouth meeting pa | PENDING |
+| Q08 | 2026-12-12 | Nuevo | `interior-painting-plymouth-meeting-pa` | interior painting plymouth meeting pa | PENDING |
+| Q09 | 2026-12-13 | Nuevo | `concrete-porch-step-repair-plymouth-meeting-pa` | concrete porch repair near me | PENDING |
+| Q10 | 2026-12-15 | Mejora | `drywall-repair-plymouth-meeting-pa` | drywall repair plymouth meeting pa | PENDING |
+| Q11 | 2026-12-16 | Mejora | `basement-ceiling-painting-plymouth-meeting-pa` | basement ceiling painting plymouth meeting pa | PENDING |
+
+Los slugs nuevos son propuestas. El agente puede ajustarlos si el brief lo justifica y debe actualizar esta tabla. Al terminar la cola el agente no inventa posts: hace falta otra auditoría para agregar items.
+
+## 4. Anatomía de un post
+
+El contenido vive como datos en `src/data/blogPosts.js`. `src/pages/BlogPost.jsx` lo renderiza, `src/utils/seo.js` genera title, canonical, Open Graph, Twitter, `BlogPosting` y `FAQPage`, y `scripts/prerender-blog.js` escribe el HTML estático.
+
+| # | Archivo | Qué se hace | Nuevo | Mejora |
+|---|---|---|---|---|
+| A1 | `src/data/blogPosts.js` | Objeto completo con los mismos campos que los posts existentes | Sí | Editar; `dateModified` de hoy; conservar `slug`, `id` y `datePublished` |
+| A2 | `public/sitemap.xml` | URL con barra final. Después de Q01, lo que ese item defina | Sí | Solo `lastmod` |
+| A3 | `src/data/blogPosts.js` (`relatedSlugs`) | Enlaces salientes a 2 o 3 guías y entrantes desde al menos 2 | Sí | Revisar |
+| A4 | `src/components/profession/Profession.jsx` | `href` del servicio correspondiente en la home | Si existe el servicio sin enlace | No |
+| A5 | Imágenes | Foto ya existente en `src/assets/images` o `public/images`, procesada con `pnpm images:optimize` | Sí | Solo si hace falta |
+| A6 | `tests/site.test.js`, `tests/browser/site.spec.js` | Slug nuevo en las listas y aserciones del contenido | Sí | Aserciones de lo que cambió |
+| A7 | `research/<slug>.md` | Brief con intención, evidencia, fuentes e imágenes | Sí | Actualizar |
+
+Requisitos: `seoTitle` de 60 caracteres o menos, `metaDescription` de 70 a 160, un solo `h1`, FAQ visible igual a la del schema.
+
+## 5. Gates por item
+
+Los items **Técnico** solo pasan L01 a L05. Los items **Nuevo** y **Mejora** pasan todos.
+
+| Gate | Herramienta | Qué se exige |
+|---|---|---|
+| G01 | `blog-brand` (show) | `BRAND.md` y `VOICE.md` cargados |
+| G02 | `blog-discourse` | Preguntas reales de propietarios. `SKIP` si las fuentes no responden |
+| G05 | `blog-brief` | Brief con intención y competidores del SERP |
+| G06 | `blog-outline` | Esquema contrastado con el brief |
+| G07 | `blog-write` (Nuevo) o `blog-rewrite` (Mejora) | Borrador en `research/blog-drafts/<slug>/<slug>.md` |
+| G08 | `blog-analyze` y agente `blog-reviewer` | Reviewer con 90 o más y cero P0. Máximo 3 pasadas; si no llega, `BLOCKED` |
+| G09 | `blog-seo-check` | Sin errores críticos |
+| G10 | `blog-geo` | Mejoras aplicables incorporadas |
+| G11 | `blog-schema` | Referencia. El schema real lo genera `src/utils/seo.js` |
+| G12 | `blog-factcheck` | Cada dato externo verificado en su fuente. Lo no verificable se elimina |
+| G13 | `blog-cannibalization` | Sin choque con las guías existentes ni con la home |
+| G19 | `blog-repurpose` | Borradores en `research/blog-repurpose/<slug>.md`. No se publican |
+| G22 | `site-audit` (colector) | Datos de Search Console de la URL antes de una mejora. `SKIP` en URLs nuevas |
+
+No aplican, y no hace falta anotarlos en cada corrida: traducción y localización (el sitio y su público usan inglés), `blog-chart` (el renderizador no admite gráficos), `blog-image` y `blog-audio` (tienen costo y piden consentimiento), `blog-notebooklm`, `blog-flow`, `blog-taxonomy`.
+
+| Gate propio | Qué se exige |
+|---|---|
+| L01 | Port completo según la sección 4 |
+| L02 | Cada afirmación sobre el negocio figura en `BRAND.md` o en el sitio publicado |
+| L03 | `pnpm lint`, `pnpm build` y `pnpm test` en verde (en ese orden: los tests leen `dist/`) |
+| L04 | Solo cambian archivos del alcance permitido |
+| L05 | Un commit convencional sin atribución de IA. El script repite L03 a L05 antes del push |
+
+## 6. Bitácora
+
+Una fila por item, la más reciente al final.
+
+| Fecha | Item | Resultado | Gates OK | Skips y motivo | Para revisar |
+|---|---|---|---|---|---|
