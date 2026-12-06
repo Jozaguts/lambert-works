@@ -51,6 +51,51 @@ test("existing drywall guide improves estimate preparation with cited sources", 
   assert.equal(slugs.length, 6);
 });
 
+const topicPhrases = {
+  "handyman-plymouth-meeting-pa": "honey-do list repairs",
+  "drywall-repair-plymouth-meeting-pa": "drywall repair",
+  "basement-remodeling-plymouth-meeting-pa": "basement wall repair and finishing",
+  "deck-patio-repair-whitemarsh-conshohocken": "deck and patio repair",
+  "wood-deck-staining-plymouth-meeting-pa": "wood deck staining",
+  "basement-ceiling-painting-plymouth-meeting-pa": "basement ceiling painting",
+};
+const decode = (value) => value.replaceAll("&quot;", "\"").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
+
+test("each guide closes with its own topic, not a fixed drywall sentence", () => {
+  const closings = new Set();
+  for (const slug of slugs) {
+    const html = readFileSync(`dist/blog/${slug}/index.html`, "utf8");
+    const closing = decode(html.split("Request a local estimate</h2>")[1].match(/<p[^>]*>(.*?)<\/p>/)[1].replaceAll("<!-- -->", ""));
+    assert.ok(closing.toLowerCase().includes(topicPhrases[slug]), `${slug} closing misses its topic: ${closing}`);
+    assert.match(closing, /The contact form prepares an email/);
+    if (slug !== "drywall-repair-plymouth-meeting-pa") assert.doesNotMatch(closing, /drywall/i, `${slug} closing mentions drywall`);
+    closings.add(closing);
+  }
+  assert.equal(closings.size, slugs.length);
+});
+
+test("hero alt describes the photo and does not credit it to a LambertWorks project", () => {
+  const alts = new Set();
+  for (const slug of slugs) {
+    const html = readFileSync(`dist/blog/${slug}/index.html`, "utf8");
+    const alt = decode(html.match(/<img[^>]+fetchPriority="high"[^>]*>/i)[0].match(/alt="([^"]*)"/)[1]);
+    assert.ok(alt.length >= 30, `${slug} hero alt is too short`);
+    assert.doesNotMatch(alt, /LambertWorks|project by/i, `${slug} hero alt claims provenance`);
+    alts.add(alt);
+  }
+  assert.equal(alts.size, slugs.length);
+});
+
+test("sitemap lastmod matches each guide dateModified", () => {
+  const sitemap = readFileSync("dist/sitemap.xml", "utf8");
+  for (const slug of slugs) {
+    const html = readFileSync(`dist/blog/${slug}/index.html`, "utf8");
+    const dateModified = html.match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/)[1];
+    const entry = sitemap.match(new RegExp(`<url>\\s*<loc>https://lambertworks.us/blog/${slug}/</loc>([\\s\\S]*?)</url>`))[1];
+    assert.equal(entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1], dateModified, `${slug} lastmod`);
+  }
+});
+
 test("hero uses responsive modern images, explicit dimensions and high priority", () => {
   const html = home();
   const hero = html.match(/<img[^>]+fetchPriority="high"[^>]*>/i)?.[0];

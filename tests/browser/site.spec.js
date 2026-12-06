@@ -173,3 +173,12 @@ test("existing drywall guide explains estimate photos, finish limits and cited g
   }
   await expect(page.locator("article")).toContainText("The contact form prepares an email");
 });
+
+test("guide closing and hero alt are specific to each guide", async ({ page }) => {
+  await page.goto("/blog/wood-deck-staining-plymouth-meeting-pa/");
+  await expect(page.locator("article")).toContainText("This guide focuses on wood deck staining");
+  await expect(page.locator("article")).not.toContainText("This guide focuses on drywall repair");
+  const alt = await page.locator("article img[fetchpriority=high]").first().getAttribute("alt");
+  expect(alt).toContain("stained");
+  expect(alt).not.toMatch(/LambertWorks/);
+});
