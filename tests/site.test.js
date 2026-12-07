@@ -178,6 +178,45 @@ test("service links use existing guides rather than duplicate city pages", () =>
   }
 });
 
+const guideIndex = () => readFileSync("dist/blog/index.html", "utf8");
+
+test("guide index ships its own H1, title, description and canonical", () => {
+  const html = guideIndex();
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.equal((html.match(/<main[\s>]/g) || []).length, 1);
+  assert.match(html, /<h1[^>]*>\s*Home Repair Guides\s*<\/h1>/);
+  assert.match(html, /<title>Home Repair Guides for Local Homeowners \| LambertWorks<\/title>/);
+  assert.match(html, /rel="canonical" href="https:\/\/lambertworks\.us\/blog\/"/);
+  assert.match(html, /property="og:url"\s+content="https:\/\/lambertworks\.us\/blog\/"/);
+  const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+  assert.ok(description.length >= 70 && description.length <= 160);
+  assert.notEqual(description, home().match(/name="description"\s+content="([^"]+)"/)[1]);
+  assert.doesNotMatch(html, /"@type":"BlogPosting"/);
+  assert.doesNotMatch(html.split("</head>")[0], /rel="preload" as="image"/, "home hero preload leaked into the index");
+  for (const img of html.match(/<img\s[^>]*>/g) || []) {
+    assert.match(img, /width="\d+"/);
+    assert.match(img, /height="\d+"/);
+    assert.match(img, /srcSet="[^"]+\.webp/);
+  }
+});
+
+test("guide index links every guide and is linked from the home and each guide", () => {
+  const main = guideIndex().split(/<main[\s>]/)[1].split("</main>")[0];
+  for (const slug of slugs) {
+    assert.ok(main.includes(`href="/blog/${slug}/"`), `Index misses guide: ${slug}`);
+  }
+  const guides = home().split('id="blog"')[1].split('id="services"')[0];
+  assert.match(guides, /href="\/blog\/"/);
+  for (const slug of slugs) {
+    const html = readFileSync(`dist/blog/${slug}/index.html`, "utf8");
+    assert.match(html.split("<article")[1], /href="\/blog\/"/, `${slug} misses the index link`);
+  }
+});
+
+test("sitemap lists the guide index", () => {
+  assert.match(readFileSync("dist/sitemap.xml", "utf8"), /<loc>https:\/\/lambertworks\.us\/blog\/<\/loc>/);
+});
+
 test("home does not present unverified hero counts or generic testimonials as proof", () => {
   const html = home();
   assert.doesNotMatch(html, /Years on the Job|>250\+</);

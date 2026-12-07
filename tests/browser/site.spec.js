@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => route.abort());
 });
 
-for (const path of ["/", ...slugs.map((slug) => `/blog/${slug}/`)]) {
+for (const path of ["/", "/blog/", ...slugs.map((slug) => `/blog/${slug}/`)]) {
   test(`static HTML hydrates without errors: ${path}`, async ({ page }) => {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -24,7 +24,7 @@ for (const path of ["/", ...slugs.map((slug) => `/blog/${slug}/`)]) {
   });
 }
 
-for (const path of ["/", "/blog/drywall-repair-plymouth-meeting-pa/"]) {
+for (const path of ["/", "/blog/", "/blog/drywall-repair-plymouth-meeting-pa/"]) {
   test(`mobile accessibility: ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.locator("main").waitFor();
@@ -174,7 +174,19 @@ test("existing drywall guide explains estimate photos, finish limits and cited g
   await expect(page.locator("article")).toContainText("The contact form prepares an email");
 });
 
-test("guide closing and hero alt are specific to each guide", async ({ page }) => {
+test("client navigation to the guide index matches the prerendered page", async ({ page }) => {
+  await page.goto("/blog/drywall-repair-plymouth-meeting-pa/");
+  await page.getByRole("link", { name: "All repair guides", exact: true }).click();
+  await expect(page).toHaveTitle("Home Repair Guides for Local Homeowners | LambertWorks");
+  await expect(page.locator("h1")).toHaveText("Home Repair Guides");
+  await expect(page.locator("link[rel=canonical]")).toHaveAttribute("href", "https://lambertworks.us/blog/");
+  await expect(page.locator("#blog-post-schema")).toHaveCount(0);
+  for (const slug of slugs) {
+    await expect(page.locator(`main a[href="/blog/${slug}/"]`)).toHaveCount(1);
+  }
+});
+
+test("guide closing and hero alt are specific to each guide",async ({ page }) => {
   await page.goto("/blog/wood-deck-staining-plymouth-meeting-pa/");
   await expect(page.locator("article")).toContainText("This guide focuses on wood deck staining");
   await expect(page.locator("article")).not.toContainText("This guide focuses on drywall repair");
