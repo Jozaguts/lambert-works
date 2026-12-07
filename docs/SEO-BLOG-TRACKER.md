@@ -74,7 +74,7 @@ El script toma el primer item `PENDING` cuya fecha sea hoy o anterior. No arranc
 
 | ID | Desde | Tipo | Slug | Objetivo | Estado |
 |---|---|---|---|---|---|
-| Q01 | 2026-12-05 | Técnico | todos los posts | H1, H2 y H3: CTA y `alt` por post, `lastmod` en el sitemap | PENDING |
+| Q01 | 2026-12-05 | Técnico | todos los posts | H1, H2 y H3: CTA y `alt` por post, `lastmod` en el sitemap | DONE |
 | Q02 | 2026-12-06 | Técnico | `/blog/` | H4: índice de guías prerenderizado, en el sitemap y enlazado | PENDING |
 | Q03 | 2026-12-07 | Mejora | `wood-deck-staining-plymouth-meeting-pa` | deck staining plymouth meeting | PENDING |
 | Q04 | 2026-12-08 | Mejora | `deck-patio-repair-whitemarsh-conshohocken` | deck repair near me, deck repair, patio repair near me | PENDING |
@@ -140,3 +140,4 @@ Una fila por item, la más reciente al final.
 
 | Fecha | Item | Resultado | Gates OK | Skips y motivo | Para revisar |
 |---|---|---|---|---|---|
+| 2026-12-06 | Q01 | Hecho. Cierre del post por tema (`closingIntro`, con texto neutro por defecto), `alt` del hero por post (`heroAlt`, fotos revisadas con `Read`) y `lastmod` en el sitemap igual a `dateModified`. 3 tests nuevos en `tests/site.test.js` (fallaron primero por el motivo esperado) y 1 en `tests/browser/site.spec.js` | L01 a L05 (`pnpm lint`, `pnpm build` y `pnpm test` en verde: 40 de 40) | Gates G01 a G22: no aplican a items Técnico. Test de navegador (Playwright) sin ejecutar: no forma parte de `pnpm test` ni está en la lista de comandos permitidos | Los `heroAlt` describen solo lo visible; ninguno atribuye la foto a un trabajo. El `alt` de basement-remodeling describe un cuarto de paredes oscuras con TV, sin afirmar que sea un sótano. El `lastmod` sigue editándose a mano en `public/sitemap.xml`; el test falla si se desincroniza con `dateModified`. La home no lleva `lastmod`. No se tocó `dateModified` de ningún post |

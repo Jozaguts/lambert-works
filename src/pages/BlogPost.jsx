@@ -7,6 +7,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { blogPosts, getBlogPostBySlug } from "../data/blogPosts";
 import { trackContactClick } from "../utils/analytics";
 
+const defaultClosingIntro =
+  "This guide covers one repair topic in Plymouth Meeting, Blue Bell, and Skippack.";
+
 const BlogPost = () => {
   const { slug } = useParams();
   const post = getBlogPostBySlug(slug);
@@ -63,7 +66,7 @@ const BlogPost = () => {
               loading="eager"
               fetchPriority="high"
               sizes="(max-width: 768px) calc(100vw - 32px), 680px"
-              alt={`${post.primaryKeyword} project by LambertWorks`}
+              alt={post.heroAlt ?? post.title}
               className="h-[360px] sm:h-[480px] w-full object-cover"
             />
           </div>
@@ -170,7 +173,7 @@ const BlogPost = () => {
                   Request a local estimate
                 </h2>
                 <p className="mt-3 text-[16px] leading-7 text-gray-700">
-                  This guide focuses on drywall repair in Plymouth Meeting, Blue Bell, and Skippack. To request an estimate, share your town and the details above. The contact form prepares an email; review it, attach any photos, and send it from your email app.
+                  {post.closingIntro ?? defaultClosingIntro} To request an estimate, share your town and the details above. The contact form prepares an email; review it, attach any photos, and send it from your email app.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-3">
                   <a className="btn btn-primary" href="/#contact">
