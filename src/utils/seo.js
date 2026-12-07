@@ -4,10 +4,18 @@ export const homeTitle = "Handyman in Plymouth Meeting, PA | LambertWorks";
 export const homeDescription = "Drywall, painting, carpentry and home repairs in Plymouth Meeting, Blue Bell and Skippack, PA. Send your repair list for a free estimate by email.";
 const siteUrl = "https://lambertworks.us";
 
-export function getPageSeo(post) {
-  const title = post?.seoTitle ?? homeTitle;
-  const description = post?.metaDescription ?? homeDescription;
-  const canonical = post ? `${siteUrl}/blog/${post.slug}/` : `${siteUrl}/`;
+export const blogIndexPage = {
+  path: "/blog/",
+  seoTitle: "Home Repair Guides for Local Homeowners | LambertWorks",
+  metaDescription: "Guides on drywall, painting, decks, basements and honey-do lists for homeowners in Plymouth Meeting, Blue Bell and Skippack, PA.",
+};
+
+// Accepts a blog post, a static page such as blogIndexPage, or nothing for the home page.
+export function getPageSeo(page) {
+  const post = page?.slug ? page : undefined;
+  const title = page?.seoTitle ?? homeTitle;
+  const description = page?.metaDescription ?? homeDescription;
+  const canonical = `${siteUrl}${post ? `/blog/${post.slug}/` : page?.path ?? "/"}`;
   const postImage = typeof post?.image === "string" ? images[post.image] : post?.image;
   const image = post ? `${siteUrl}${postImage?.src ?? post.image}` : `${siteUrl}/og-social.jpg`;
   const schema = post ? {
@@ -49,8 +57,8 @@ export function getPageSeo(post) {
   } };
 }
 
-export function updatePageSeo(post) {
-  const seo = getPageSeo(post);
+export function updatePageSeo(page) {
+  const seo = getPageSeo(page);
   document.title = seo.title;
   document.querySelector("link[rel=canonical]")?.setAttribute("href", seo.canonical);
   for (const [name, value] of Object.entries(seo.meta)) {

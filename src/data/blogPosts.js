@@ -519,5 +519,9 @@ export const blogPosts = [
   },
 ];
 
+export const orderedBlogPosts = [...blogPosts].sort(
+  (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+);
+
 export const getBlogPostBySlug = (slug) =>
   blogPosts.find((post) => post.slug === slug);

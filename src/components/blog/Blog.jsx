@@ -1,12 +1,9 @@
+import { Link } from "react-router-dom";
 import NativeCarousel from "../common/NativeCarousel";
 import MonoBlog from "./MonoBlog";
-import { blogPosts } from "../../data/blogPosts";
+import { orderedBlogPosts } from "../../data/blogPosts";
 
 const Blog = () => {
-  const orderedPosts = [...blogPosts].sort(
-    (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
-  );
-
   return (
     <div className="content py-25 px-2 relative" id="blog">
       <div className="max-w-135 text-center mx-auto pb-17.5">
@@ -16,12 +13,17 @@ const Blog = () => {
         </p>
       </div>
       <NativeCarousel label="Home repair notes" multiple>
-        {orderedPosts.map((data) => (
+        {orderedBlogPosts.map((data) => (
           <li key={data.slug}>
             <MonoBlog data={data} />
           </li>
         ))}
       </NativeCarousel>
+      <div className="mt-10 text-center">
+        <Link className="btn btn-secondary" to="/blog/">
+          See all repair guides
+        </Link>
+      </div>
     </div>
   );
 };

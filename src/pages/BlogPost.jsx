@@ -40,13 +40,21 @@ const BlogPost = () => {
     <main id="main-content" className="bg-soft-white">
       <article className="content px-4 py-14 md:py-20">
         <div className="mx-auto max-w-xlg">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-[14px] font-semibold text-charcoal hover:text-primary"
-          >
-            <FontAwesomeIcon icon={faArrowLeft} />
-            Back to LambertWorks
-          </Link>
+          <div className="flex flex-wrap justify-between gap-4">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-[14px] font-semibold text-charcoal hover:text-primary"
+            >
+              <FontAwesomeIcon icon={faArrowLeft} />
+              Back to LambertWorks
+            </Link>
+            <Link
+              to="/blog/"
+              className="text-[14px] font-semibold text-charcoal underline underline-offset-4 hover:text-primary"
+            >
+              All repair guides
+            </Link>
+          </div>
 
           <header className="mx-auto mt-8 max-w-180 text-center">
             <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-primary-dark">
