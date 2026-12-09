@@ -217,6 +217,32 @@ test("sitemap lists the guide index", () => {
   assert.match(readFileSync("dist/sitemap.xml", "utf8"), /<loc>https:\/\/lambertworks\.us\/blog\/<\/loc>/);
 });
 
+test("deck staining guide answers readiness questions with cited sources", () => {
+  const html = readFileSync("dist/blog/wood-deck-staining-plymouth-meeting-pa/index.html", "utf8");
+  assert.match(html, /<h1[^>]*>\s*Wood Deck Staining Near Plymouth Meeting, PA\s*<\/h1>/);
+  assert.match(html, /<title>Wood Deck Staining Plymouth Meeting, PA \| LambertWorks<\/title>/);
+  assert.match(html, /"datePublished":"2026-09-17","dateModified":"2026-12-08"/);
+  assert.match(html, /Is the deck dry enough to stain\?/);
+  assert.match(html, /When can you stain a deck around Plymouth Meeting\?/);
+  assert.match(html, /why old finish peels/);
+  assert.match(html, /chromated arsenicals/);
+  assert.match(html, /LambertWorks works mainly in Plymouth Meeting, Blue Bell and Skippack/);
+  assert.match(html, /ask about availability/);
+  for (const url of [
+    "buildingadvisor.com/wp-content/uploads/2015/04/USDA-Deck-Finishing.pdf",
+    "epa.gov/ingredients-used-pesticide-products/chromated-arsenicals-cca",
+    "sherwin-williams.com/homeowners/applying-deck-stain",
+    "benjaminmoore.com/en-us/interior-exterior-paints-stains/how-to-advice/exteriors/stain-a-deck",
+    "cabotstain.com/en/how-to/protect-and-maintain/how-to-best-protect-your-deck",
+  ]) assert.ok(html.includes(url), `Missing source: ${url}`);
+  const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+  assert.ok(description.length >= 70 && description.length <= 160);
+  assert.match(description, /free estimate/);
+  for (const img of html.split("<article")[1].match(/<img\s[^>]*>/g)) {
+    assert.doesNotMatch(img.match(/alt="([^"]*)"/)[1], /project|prepared for staining/i, "alt claims a job or a purpose");
+  }
+});
+
 test("home does not present unverified hero counts or generic testimonials as proof", () => {
   const html = home();
   assert.doesNotMatch(html, /Years on the Job|>250\+</);

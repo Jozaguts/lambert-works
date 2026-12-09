@@ -194,3 +194,9 @@ test("guide closing and hero alt are specific to each guide",async ({ page }) =>
   expect(alt).toContain("stained");
   expect(alt).not.toMatch(/LambertWorks/);
 });
+
+test("deck staining guide shows the dryness test and its sources", async ({ page }) => {
+  await page.goto("/blog/wood-deck-staining-plymouth-meeting-pa/");
+  await expect(page.getByRole("heading", { name: "Is the deck dry enough to stain?" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "EPA: Chromated arsenicals (CCA)" })).toBeVisible();
+});
