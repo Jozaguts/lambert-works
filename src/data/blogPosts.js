@@ -266,7 +266,7 @@ export const blogPosts = [
   {
     id: 4,
     datePublished: "2026-05-09",
-    dateModified: "2026-06-12",
+    dateModified: "2026-12-10",
     slug: "deck-patio-repair-whitemarsh-conshohocken",
     image: exteriorRepairs,
     heroAlt: "Back of a two-story house with a raised deck, white railing and wooden support posts above a paver patio and a stone-covered slope",
@@ -275,9 +275,9 @@ export const blogPosts = [
     title: "Deck and Patio Repair Near Plymouth Meeting, PA",
     seoTitle: "Deck Repair Near Plymouth Meeting, PA | LambertWorks",
     metaDescription:
-      "Need deck or patio repair near Plymouth Meeting, PA? LambertWorks helps with deck boards, railings, steps, trim, and practical exterior repairs.",
+      "Deck repair near Plymouth Meeting, PA: how to check for rot, which problems need a specialist, which patio cracks matter, and what to send for an estimate.",
     excerpt:
-      "Deck boards, railings, steps, and patios take steady weather and daily-use wear. Learn which exterior repairs may fit a practical handyman estimate and when a specialist should review the work first.",
+      "A loose board can be a small repair. A swaying deck is not. See how to check for rot, which problems need a specialist first, and which patio cracks matter.",
     primaryKeyword: "deck repair near Plymouth Meeting PA",
     keywords: [
       "deck repair near Plymouth Meeting PA",
@@ -297,55 +297,103 @@ export const blogPosts = [
     ],
     tags: ["Exterior Repair", "Patios", "Decks", "Concrete"],
     relatedSlugs: [
+      "wood-deck-staining-plymouth-meeting-pa",
       "handyman-plymouth-meeting-pa",
-      "drywall-repair-plymouth-meeting-pa",
     ],
     faqs: [
       {
         question: "Can a handyman repair deck boards?",
-        answer: "Often, yes, if the issue is localized and the framing is sound. If there are signs of structural movement, rot in major supports, ledger problems, or widespread failure, the project may need a deck contractor or structural review first.",
+        answer: "Often, yes, if the damage is limited to a few boards and the framing underneath is sound. Movement, rotted supports, ledger problems or widespread failure call for a deck contractor or structural review first.",
+      },
+      {
+        question: "How do I know if my deck wood is rotted?",
+        answer: "Press a screwdriver into it. If it easily goes in ¼ to ½ inch, or the wood feels soft and spongy, decay may be present.",
       },
       {
         question: "Can patio cracks be repaired without replacing the whole patio?",
-        answer: "Small cracks, chips, edges, and surface wear may be practical repair or touch-up items. Major settling, drainage problems, or large slab failure usually belongs with a concrete specialist.",
+        answer: "Often, if they are surface cracks and both sides are level. A slab with one side higher than the other has a problem underneath, and a concrete contractor should look at it.",
       },
       {
-        question: "What exterior repairs should be handled before heavy-use seasons?",
-        answer: "Steps, railings, deck walking surfaces, patio trip points, thresholds, loose trim, and areas where water collects are good candidates to review before spring and summer use.",
+        question: "How often should a deck be inspected?",
+        answer: "NADRA promotes an annual inspection. For an older deck, it recommends a home inspector certified by the American Society of Home Inspectors (ASHI) or a knowledgeable deck builder.",
       },
     ],
     sections: [
       {
-        heading: "Deck and patio repairs protect daily use, not just curb appeal",
-        body: "Decks, patios, steps, railings, trim, and concrete areas take steady wear from weather and daily use. Small exterior issues can become safety problems or larger repairs when they are ignored. LambertWorks helps homeowners near Plymouth Meeting review outdoor areas before they become harder to use.",
+        heading: "Deck repair near Plymouth Meeting: which problems a handyman can handle",
+        body: "A few damaged boards, loose trim or a small carpentry fix can often be a handyman repair when the structure underneath is sound. A deck that sways, a failing post, widespread rot or a poorly attached ledger (the board that holds the deck to the house) needs a deck specialist first. LambertWorks reviews deck and patio repair lists for homeowners in Plymouth Meeting, Blue Bell and Skippack, and the estimate is free.",
+        checklist: [
+          "Often a handyman repair: isolated damaged boards, loose trim, small carpentry and hardware items",
+          "Specialist first: sagging or swaying, damaged posts or framing, ledger problems, widespread rot, full rebuilds",
+        ],
       },
       {
-        heading: "Deck repair near Plymouth Meeting: what a handyman can handle",
-        body: "Localized deck board repairs, worn walking surfaces, loose trim details, small carpentry items, and hardware issues may fit an exterior handyman estimate when the underlying structure is sound. Major movement, failing posts, ledger issues, widespread rot, or full rebuilds should be reviewed by a deck specialist or contractor.",
+        heading: "How to check deck wood for rot",
+        body: "Push an ice pick or screwdriver into the wood, especially where it stays damp or meets fasteners. According to the North American Deck and Railing Association (NADRA), decay may be present if the tool easily goes in ¼ to ½ inch. Other signs are wood that feels soft and spongy, or a sliver that breaks off without splintering.",
+        checklist: [
+          "Deck boards, railings and stairs",
+          "Support posts and joists, if you can reach them safely",
+          "The ledger board, where the deck attaches to the house",
+          "Small holes in the wood, which may mean insects",
+        ],
+        note: "This check does not certify that a deck is safe or meets code. NADRA advises having a deck builder or home inspector evaluate it, and it promotes an inspection every year.",
+        sources: [
+          { label: "NADRA: Check Your Deck consumer checklist (probing for decay)", href: "https://www.nadra.org/wp-content/uploads/2023/05/NADRA_DSM_Checklist.pdf" },
+          { label: "NADRA: Deck safety and annual inspections", href: "https://www.nadra.org/deck-safety" },
+        ],
       },
       {
-        heading: "Patio repair and concrete touch-ups near Plymouth Meeting",
-        body: "Small cracks, chipped edges, worn step surfaces, and minor trip-risk areas may be practical repair or touch-up items depending on the condition. Major settling, drainage problems, or large slab failure usually belongs with a concrete specialist rather than a handyman repair list.",
+        heading: "Check where the deck attaches to the house",
+        body: "The ledger is the board that fastens the deck to your house, and NADRA calls it a common source of deck failure. It should not be held by nails alone. The International Code Council explains that if you see only nail heads on the ledger, it is most likely nailed only. It says such a deck should be treated as unsafe, then repaired or replaced.",
+        note: "If you see only nails, a gap at the house or a rotted ledger, stay off the deck and get a qualified professional to look at it.",
+        sources: [
+          { label: "International Code Council: Is your deck safely connected to your house?", href: "https://www.iccsafe.org/building-safety-journal/bsj-technical/is-your-deck-safely-connected-to-your-house" },
+          { label: "NADRA: Check Your Deck consumer checklist (ledger boards)", href: "https://www.nadra.org/wp-content/uploads/2023/05/NADRA_DSM_Checklist.pdf" },
+        ],
       },
       {
-        heading: "Steps and railings should feel solid",
-        body: "Wobbly railings, loose treads, uneven steps, damaged trim around entries, and soft exterior wood deserve attention before heavier outdoor use. Photos help, but a walkthrough gives the clearest scope when safety or daily entry is involved.",
+        heading: "Loose railings, wobbly steps and a swaying deck",
+        body: "Railings should be firmly held, and that matters more the higher the deck is. Stairs need secure handrails, risers and stringers, the long boards that carry the steps. NADRA also says a deck and its stairs should look even, without sagging, and should not sway or move when tested. If yours does, stop using it until it has been evaluated.",
+        checklist: [
+          "Railings or handrails that move",
+          "Loose or decayed stair risers and stringers",
+          "Popped nails, loose screws or rusted fasteners",
+          "Flashing, the metal or plastic strip where the deck meets the house, that is loose or lets water collect",
+        ],
+        note: "Keep people away from a loose railing or step until it is repaired. If the post or stringer behind it is rotted, call a deck specialist first.",
+        sources: [
+          { label: "NADRA: Check Your Deck consumer checklist (railings, stairs and flashing)", href: "https://www.nadra.org/wp-content/uploads/2023/05/NADRA_DSM_Checklist.pdf" },
+        ],
       },
       {
-        heading: "Exterior trim, caulk, and paint prep matter",
-        body: "Weathered wood, peeling paint areas, failed caulk, door and window trim, thresholds, and exposed edges can make an exterior look neglected and let small problems grow. Exterior trim repair and paint prep often pair well with deck, patio, and step repair lists.",
+        heading: "Patio repair: which concrete cracks matter",
+        body: "For a poured concrete patio, look at width, depth and height. Sakrete, a concrete product maker, says surface cracks generally need no repair unless they are wider than ⅛ inch. It considers a crack through the full depth of the slab structural and says to seal it right away. If one side sits higher than the other, the ground underneath is the problem, and filler will not fix it. The lasting fix is a new slab on a repaired base, which is work for a concrete contractor.",
+        note: "Small cracks, chipped edges and worn step surfaces may be practical handyman repairs. Major settling, drainage problems and large slab failure are not.",
+        sources: [
+          { label: "Sakrete: Diagnosing and repairing cracks in concrete", href: "https://www.sakrete.com/blog/post/diagnosing-and-repairing-cracks-in-concrete/" },
+        ],
       },
       {
-        heading: "What to send before requesting an exterior repair estimate",
-        body: "Send wide photos, close-up photos, where each issue is located, whether anything feels loose or soft, and whether the goal is safety, appearance, sale prep, seasonal cleanup, or general maintenance. A short priority list helps LambertWorks group related exterior items into a clearer estimate.",
+        heading: "Do you need a permit to repair a deck?",
+        body: "Ask your township or borough before work starts, especially if posts, beams, joists or the ledger are involved. Pennsylvania's statewide building code leaves out many repairs to residential buildings, but local ordinances can still require approval. The rule that applies depends on your municipality and on what the work changes, so an answer from a neighboring town may not apply to yours.",
+        sources: [
+          { label: "Pennsylvania Code, 34 Pa. Code § 403.1: Scope", href: "https://www.pacodeandbulletin.gov/Display/pacode?file=%2Fsecure%2Fpacode%2Fdata%2F034%2Fchapter403%2Fs403.1.html" },
+        ],
       },
       {
-        heading: "What may need a specialist first",
-        body: "Structural deck movement, full deck replacement, major concrete slabs, drainage changes, roof leaks, full siding replacement, electrical, plumbing, gas, and code or permitted work may need a specialized contractor or municipal review before handyman repair work makes sense.",
+        heading: "What to send before requesting a deck or patio repair estimate",
+        body: "A few photos and details make the request easier to understand. Take photos only from a safe spot. They show visible conditions and cannot confirm that a structure is sound.",
+        checklist: [
+          "A wide photo of the whole deck or patio",
+          "Close-ups of each soft, loose, split or cracked area",
+          "Anything that moves, sags or sways",
+          "About how high the deck is off the ground, and its age if you know it",
+          "Your town and which repair matters most to you",
+        ],
       },
       {
-        heading: "Local exterior repair service area",
-        body: "LambertWorks handles exterior repair estimates near Plymouth Meeting, Whitemarsh Township, Lafayette Hill, Conshohocken, West Conshohocken, Blue Bell, Skippack, Norristown, and nearby Montgomery County neighborhoods.",
+        heading: "Deck repair in Whitemarsh, Conshohocken and nearby towns",
+        body: "LambertWorks works mainly in Plymouth Meeting, Blue Bell and Skippack. If your home is in Whitemarsh Township, Lafayette Hill, Conshohocken, West Conshohocken, Norristown or another nearby Montgomery County town, include the town in your request and ask about availability. If the deck also needs a new finish, repair damaged wood first and then plan the staining.",
       },
     ],
   },

@@ -195,6 +195,12 @@ test("guide closing and hero alt are specific to each guide",async ({ page }) =>
   expect(alt).not.toMatch(/LambertWorks/);
 });
 
+test("deck repair guide shows the rot check and its sources", async ({ page }) => {
+  await page.goto("/blog/deck-patio-repair-whitemarsh-conshohocken/");
+  await expect(page.getByRole("heading", { name: "How to check deck wood for rot" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "NADRA: Deck safety and annual inspections" })).toBeVisible();
+});
+
 test("deck staining guide shows the dryness test and its sources", async ({ page }) => {
   await page.goto("/blog/wood-deck-staining-plymouth-meeting-pa/");
   await expect(page.getByRole("heading", { name: "Is the deck dry enough to stain?" })).toBeVisible();
