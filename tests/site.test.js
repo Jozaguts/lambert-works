@@ -243,6 +243,30 @@ test("deck staining guide answers readiness questions with cited sources", () =>
   }
 });
 
+test("deck and patio repair guide answers safety questions with cited sources", () => {
+  const html = readFileSync("dist/blog/deck-patio-repair-whitemarsh-conshohocken/index.html", "utf8");
+  assert.match(html, /<h1[^>]*>\s*Deck and Patio Repair Near Plymouth Meeting, PA\s*<\/h1>/);
+  assert.match(html, /<title>Deck Repair Near Plymouth Meeting, PA \| LambertWorks<\/title>/);
+  assert.match(html, /"datePublished":"2026-05-09","dateModified":"2026-12-10"/);
+  assert.match(html, /How to check deck wood for rot/);
+  assert.match(html, /Check where the deck attaches to the house/);
+  assert.match(html, /Patio repair: which concrete cracks matter/);
+  assert.match(html, /Do you need a permit to repair a deck\?/);
+  assert.match(html, /LambertWorks works mainly in Plymouth Meeting, Blue Bell and Skippack/);
+  assert.match(html, /ask about availability/);
+  assert.match(html, /href="\/blog\/wood-deck-staining-plymouth-meeting-pa\/"/);
+  for (const url of [
+    "nadra.org/wp-content/uploads/2023/05/NADRA_DSM_Checklist.pdf",
+    "nadra.org/deck-safety",
+    "iccsafe.org/building-safety-journal/bsj-technical/is-your-deck-safely-connected-to-your-house",
+    "sakrete.com/blog/post/diagnosing-and-repairing-cracks-in-concrete/",
+    "pacodeandbulletin.gov/Display/pacode",
+  ]) assert.ok(html.includes(url), `Missing source: ${url}`);
+  const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+  assert.ok(description.length >= 70 && description.length <= 160);
+  assert.match(description, /estimate/);
+});
+
 test("home does not present unverified hero counts or generic testimonials as proof", () => {
   const html = home();
   assert.doesNotMatch(html, /Years on the Job|>250\+</);
