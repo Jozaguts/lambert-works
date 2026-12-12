@@ -267,6 +267,30 @@ test("deck and patio repair guide answers safety questions with cited sources", 
   assert.match(description, /estimate/);
 });
 
+test("basement guide separates cosmetic wall repair from specialist work and cites sources", () => {
+  const html = readFileSync("dist/blog/basement-remodeling-plymouth-meeting-pa/index.html", "utf8");
+  assert.match(html, /<h1[^>]*>\s*Basement Wall Repair and Finishing Near Plymouth Meeting, PA\s*<\/h1>/);
+  assert.match(html, /<title>Basement Wall Repair Plymouth Meeting, PA \| LambertWorks<\/title>/);
+  assert.match(html, /"datePublished":"2026-05-09","dateModified":"2026-12-12"/);
+  assert.match(html, /What basement wall repair means for LambertWorks/);
+  assert.match(html, /Check moisture before you finish a basement/);
+  assert.match(html, /Plan for radon before finishing/);
+  assert.match(html, /What to send before requesting a basement estimate/);
+  assert.match(html, /LambertWorks works mainly in Plymouth Meeting, Blue Bell and Skippack/);
+  assert.match(html, /ask about availability/);
+  const main = html.match(/<main[\s\S]*<\/main>/)[0];
+  assert.doesNotMatch(main, /Lafayette Hill|Norristown|Whitemarsh/);
+  assert.doesNotMatch(main, /LambertWorks handles basement remodeling/);
+  assert.match(html, /href="\/blog\/basement-ceiling-painting-plymouth-meeting-pa\/"/);
+  for (const url of [
+    "epa.gov/indoor-air-quality-iaq/remodeling-your-home-and-indoor-air-quality",
+    "epa.gov/mold/brief-guide-mold-moisture-and-your-home",
+  ]) assert.ok(html.includes(url), `Missing source: ${url}`);
+  const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+  assert.ok(description.length >= 70 && description.length <= 160);
+  assert.match(description, /estimate/);
+});
+
 test("home does not present unverified hero counts or generic testimonials as proof", () => {
   const html = home();
   assert.doesNotMatch(html, /Years on the Job|>250\+</);
