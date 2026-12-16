@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const slugs = ["handyman-plymouth-meeting-pa", "drywall-repair-plymouth-meeting-pa", "basement-remodeling-plymouth-meeting-pa", "deck-patio-repair-whitemarsh-conshohocken", "wood-deck-staining-plymouth-meeting-pa", "basement-ceiling-painting-plymouth-meeting-pa"];
+const slugs = ["handyman-plymouth-meeting-pa", "drywall-repair-plymouth-meeting-pa", "basement-remodeling-plymouth-meeting-pa", "deck-patio-repair-whitemarsh-conshohocken", "wood-deck-staining-plymouth-meeting-pa", "basement-ceiling-painting-plymouth-meeting-pa", "trim-carpentry-repair-plymouth-meeting-pa"];
 
 test.beforeEach(async ({ page }) => {
   await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => route.abort());

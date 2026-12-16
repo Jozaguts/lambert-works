@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const home = () => readFileSync("dist/index.html", "utf8");
-const slugs = ["handyman-plymouth-meeting-pa", "drywall-repair-plymouth-meeting-pa", "basement-remodeling-plymouth-meeting-pa", "deck-patio-repair-whitemarsh-conshohocken", "wood-deck-staining-plymouth-meeting-pa", "basement-ceiling-painting-plymouth-meeting-pa"];
+const slugs = ["handyman-plymouth-meeting-pa", "drywall-repair-plymouth-meeting-pa", "basement-remodeling-plymouth-meeting-pa", "deck-patio-repair-whitemarsh-conshohocken", "wood-deck-staining-plymouth-meeting-pa", "basement-ceiling-painting-plymouth-meeting-pa", "trim-carpentry-repair-plymouth-meeting-pa"];
 
 test("home ships readable content, one H1 and one main without JavaScript", () => {
   const html = home();
@@ -48,7 +48,7 @@ test("existing drywall guide improves estimate preparation with cited sources", 
   const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
   assert.ok(description.length >= 70 && description.length <= 160);
   assert.doesNotMatch(description, /call today/i);
-  assert.equal(slugs.length, 6);
+  assert.equal(slugs.length, 7);
 });
 
 const topicPhrases = {
@@ -58,6 +58,7 @@ const topicPhrases = {
   "deck-patio-repair-whitemarsh-conshohocken": "deck and patio repair",
   "wood-deck-staining-plymouth-meeting-pa": "wood deck staining",
   "basement-ceiling-painting-plymouth-meeting-pa": "basement ceiling painting",
+  "trim-carpentry-repair-plymouth-meeting-pa": "trim and carpentry repair",
 };
 const decode = (value) => value.replaceAll("&quot;", "\"").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">");
 
@@ -173,7 +174,7 @@ test("local landing explains services, coverage and the actual email contact flo
 
 test("service links use existing guides rather than duplicate city pages", () => {
   const services = home().split('id="services"')[1].split('id="faq"')[0];
-  for (const slug of ["handyman-plymouth-meeting-pa", "drywall-repair-plymouth-meeting-pa", "basement-remodeling-plymouth-meeting-pa", "deck-patio-repair-whitemarsh-conshohocken"]) {
+  for (const slug of ["handyman-plymouth-meeting-pa", "drywall-repair-plymouth-meeting-pa", "basement-remodeling-plymouth-meeting-pa", "deck-patio-repair-whitemarsh-conshohocken", "trim-carpentry-repair-plymouth-meeting-pa"]) {
     assert.ok(services.includes(`href="/blog/${slug}/"`), `Missing service guide: ${slug}`);
   }
 });
@@ -289,6 +290,36 @@ test("basement guide separates cosmetic wall repair from specialist work and cit
   const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
   assert.ok(description.length >= 70 && description.length <= 160);
   assert.match(description, /estimate/);
+});
+
+test("trim and carpentry guide sets scope, safety limits and cites sources", () => {
+  const html = readFileSync("dist/blog/trim-carpentry-repair-plymouth-meeting-pa/index.html", "utf8");
+  assert.match(html, /<h1[^>]*>\s*Trim and Carpentry Repair Near Plymouth Meeting, PA\s*<\/h1>/);
+  assert.match(html, /<title>Trim Repair Carpenter Plymouth Meeting, PA \| LambertWorks<\/title>/);
+  assert.match(html, /"datePublished":"2026-12-16","dateModified":"2026-12-16"/);
+  assert.match(html, /Why trim gaps open in winter/);
+  assert.match(html, /How to check exterior trim for rot/);
+  assert.match(html, /Painted trim in a home built before 1978/);
+  assert.match(html, /possible asbestos, or wiring, gas lines or pipes/);
+  assert.match(html, /What to send for a carpentry estimate/);
+  assert.match(html, /LambertWorks works mainly in Plymouth Meeting, Blue Bell and Skippack/);
+  const main = html.match(/<main[\s\S]*<\/main>/)[0];
+  assert.doesNotMatch(main, /licensed|insured|warranty|\$\d/i);
+  for (const url of [
+    "web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd244_e.html",
+    "web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd111_e.html",
+    "nadra.org/wp-content/uploads/2023/05/NADRA_DSM_Checklist.pdf",
+    "epa.gov/lead/renovation-repair-and-painting-program-do-it-yourselfers",
+  ]) assert.ok(html.includes(url), `Missing source: ${url}`);
+  for (const source of [
+    "handyman-plymouth-meeting-pa",
+    "deck-patio-repair-whitemarsh-conshohocken",
+  ]) {
+    const inbound = readFileSync(`dist/blog/${source}/index.html`, "utf8");
+    assert.match(inbound, /href="\/blog\/trim-carpentry-repair-plymouth-meeting-pa\/"/, `${source} misses the inbound link`);
+  }
+  const description = html.match(/name="description"\s+content="([^"]+)"/)[1];
+  assert.ok(description.length >= 70 && description.length <= 160);
 });
 
 test("home does not present unverified hero counts or generic testimonials as proof", () => {

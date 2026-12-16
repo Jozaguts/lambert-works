@@ -10,6 +10,7 @@ const rolesData = [
   {
     id: 2,
     title: "Carpentry",
+    href: "/blog/trim-carpentry-repair-plymouth-meeting-pa/",
     description: "Trim, framing, shelving, repairs, and practical woodwork finished cleanly.",
   },
   {
