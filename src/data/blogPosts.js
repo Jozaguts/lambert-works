@@ -3,6 +3,7 @@ const handymanRepairs = images["IMG_6449.jpg"];
 const drywallRepair = images["IMG_6898.jpg"];
 const basementRemodel = images["IMG-20260401-WA0010.jpg.jpg"];
 const exteriorRepairs = images["IMG_7150-1.jpg"];
+const carpentryStairs = images["20260112_154016.jpg.jpg"];
 
 export const blogPosts = [
   {
@@ -35,7 +36,7 @@ export const blogPosts = [
     tags: ["Honey-Do List", "Handyman", "Home Repair", "Plymouth Meeting", "Blue Bell", "Skippack"],
     relatedSlugs: [
       "drywall-repair-plymouth-meeting-pa",
-      "basement-remodeling-plymouth-meeting-pa",
+      "trim-carpentry-repair-plymouth-meeting-pa",
       "deck-patio-repair-whitemarsh-conshohocken",
     ],
     faqs: [
@@ -343,6 +344,7 @@ export const blogPosts = [
     tags: ["Exterior Repair", "Patios", "Decks", "Concrete"],
     relatedSlugs: [
       "wood-deck-staining-plymouth-meeting-pa",
+      "trim-carpentry-repair-plymouth-meeting-pa",
       "handyman-plymouth-meeting-pa",
     ],
     faqs: [
@@ -657,6 +659,143 @@ export const blogPosts = [
       {
         heading: "Local basement painting service area",
         body: "LambertWorks provides practical basement painting and finishing estimates near Plymouth Meeting, Blue Bell, Skippack, Whitemarsh Township, Lafayette Hill, Conshohocken, Norristown, and nearby Montgomery County neighborhoods.",
+      },
+    ],
+  },
+  {
+    id: 7,
+    datePublished: "2026-12-16",
+    dateModified: "2026-12-16",
+    slug: "trim-carpentry-repair-plymouth-meeting-pa",
+    image: carpentryStairs,
+    heroAlt: "New unstained wood stairs with handrails and a picket gate leading up to a covered porch",
+    closingIntro: "This guide focuses on trim and carpentry repair in Plymouth Meeting, Blue Bell, and Skippack.",
+    category: "Trim & Carpentry",
+    title: "Trim and Carpentry Repair Near Plymouth Meeting, PA",
+    seoTitle: "Trim Repair Carpenter Plymouth Meeting, PA | LambertWorks",
+    metaDescription:
+      "Looking for a carpenter near Plymouth Meeting, PA for trim or small wood repairs? See what to check, what needs a specialist, and what to send for an estimate.",
+    excerpt:
+      "Loose trim can be a small job. Soft wood or a moving handrail needs a closer look. See what to check, what needs a specialist first, and what to send.",
+    primaryKeyword: "carpenter Plymouth Meeting PA",
+    keywords: [
+      "carpenter Plymouth Meeting PA",
+      "trim repair Plymouth Meeting PA",
+      "trim carpentry repair",
+      "baseboard repair",
+      "exterior trim rot repair",
+      "handrail repair",
+    ],
+    tags: ["Carpentry", "Trim", "Home Repair"],
+    relatedSlugs: [
+      "handyman-plymouth-meeting-pa",
+      "drywall-repair-plymouth-meeting-pa",
+      "deck-patio-repair-whitemarsh-conshohocken",
+    ],
+    faqs: [
+      {
+        question: "Do I need a carpenter or a handyman to repair trim?",
+        answer: "For loose or damaged trim and other small woodwork, a handyman who does carpentry is often enough. Damage to beams, posts or other parts that hold weight should be reviewed by a qualified professional first.",
+      },
+      {
+        question: "Why do gaps open in my trim in winter?",
+        answer: "Wood shrinks as it dries, and heated indoor air is usually drier in winter, so trim joints can open slightly and narrow again in summer. A gap that keeps growing, or comes with new cracks or a sloping floor, should be looked at.",
+      },
+      {
+        question: "Can rotted exterior trim be repaired?",
+        answer: "Sometimes. It depends on how far the decay goes, whether the wood behind the board is sound and whether the water source can be fixed. That may not be known until the board comes off.",
+      },
+      {
+        question: "Can I sand old painted trim myself?",
+        answer: "Not before you rule out lead. In a home built before 1978, old paint may contain lead, and sanding it can create dangerous dust. EPA recommends hiring a lead-safe certified contractor for this work.",
+      },
+    ],
+    sections: [
+      {
+        heading: "When a carpenter or handyman can handle the repair",
+        body: "Loose, cracked or damaged trim, a shelf, or another small piece of woodwork is often a job for a handyman who does carpentry. A problem with what holds the house or a deck up is different, and so is rot with a water source nobody has found. LambertWorks lists trim, framing, shelving and woodwork repairs among its carpentry services. Framing that carries weight or shows damage still needs a qualified professional's review first. Whether a specific job fits is confirmed in the free estimate.",
+        checklist: [
+          "Often a small carpentry job: baseboards, door and window casing, loose trim boards, shelving",
+          "Needs a closer look first: soft or spongy wood, a moving handrail, a stair that shifts",
+          "Specialist first: sagging floors or ceilings, damaged beams or posts, foundation movement, active leaks, mold, possible asbestos, or wiring, gas lines or pipes in the way",
+        ],
+        note: "If something looks ready to fall or give way, keep people away from it and call a qualified professional before asking for finish work.",
+      },
+      {
+        heading: "Why trim gaps open in winter",
+        body: "A thin gap that opens in cold months and narrows in summer can be normal wood movement. The National Research Council of Canada puts the basic rule simply: wood shrinks when it dries and swells when it becomes wet. Heated indoor air is usually drier in winter, so trim can lose moisture and pull back at joints. A gap that keeps growing from year to year is a different question.",
+        checklist: [
+          "Note the month you first saw the gap and whether it closes later",
+          "Photograph it with a ruler or tape measure beside it",
+          "Look for company: new wall or ceiling cracks, doors that start to stick, a floor that slopes",
+        ],
+        note: "Caulk and paint change how a joint looks. They do not fix settlement or a leak. If the gap comes with growing cracks or a sloping floor, start with a structural professional.",
+        sources: [
+          { label: "National Research Council Canada: Effects of Wood Shrinkage in Buildings (CBD-244, copy hosted by MIT)", href: "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd244_e.html" },
+        ],
+      },
+      {
+        heading: "How to check exterior trim for rot",
+        body: "Press a screwdriver or an ice pick into the wood where it stays damp. The North American Deck and Railing Association gives this test for deck wood: decay may be present if the tool easily goes in ¼ to ½ inch, or the wood feels soft and spongy. The same simple probe is a reasonable first check on a trim board you can reach from the ground. Then look for the water, because a new board in the same wet spot can rot again.",
+        checklist: [
+          "Bottom ends of door and window trim",
+          "Trim that touches a step, deck, patio or roof surface",
+          "Boards below a gutter that leaks or overflows",
+          "Peeling paint, dark staining or open joints in one repeated spot",
+        ],
+        note: "If the house may be older than 1978, do not probe or pick at painted wood with peeling or flaking paint. Photograph it and ask a lead-safe certified contractor. Do not climb a ladder to test high trim. Probing also cannot tell you how wet the wood is: National Research Council Canada notes that wood cannot be considered immune to decay until its moisture content is below about 20 percent.",
+        sources: [
+          { label: "NADRA: Check Your Deck consumer checklist (probing for decay)", href: "https://www.nadra.org/wp-content/uploads/2023/05/NADRA_DSM_Checklist.pdf" },
+          { label: "National Research Council Canada: Decay of Wood (CBD-111, copy hosted by MIT)", href: "https://web.mit.edu/parmstr/Public/NRCan/CanBldgDigests/cbd111_e.html" },
+        ],
+      },
+      {
+        heading: "Should you repair or replace a piece of trim?",
+        body: "It depends on how far the damage goes and what caused it. A sound board that has come loose may only need to be secured. A short damaged section may be cut out and replaced. When softness runs along the board or continues into the wood behind it, the job is no longer only trim. That is often unknown until the board comes off, so ask how the estimate handles hidden damage before work starts.",
+        checklist: [
+          "Is the wood behind the trim firm?",
+          "Has the source of the water been found and fixed?",
+          "Can the profile be matched, or will the new piece look different?",
+          "Are primer, caulk and paint part of the estimate or separate?",
+        ],
+      },
+      {
+        heading: "Loose handrails and wood steps",
+        body: "A handrail that moves is a safety problem even when the repair turns out to be small. NADRA's deck safety checklist says stair railings and handrails should be firmly held in place, and that risers and stringers should be securely attached and not decayed. A moving rail or soft step deserves the same caution on other wood stairs. Risers are the upright parts of a step. Stringers are the long boards that carry the steps. If any of these move or feel soft, stop using the stairs until they have been evaluated.",
+        checklist: [
+          "A handrail or post that moves when you hold it",
+          "A tread that rocks, sags or is split",
+          "A stringer that is cracked, soft or pulling away",
+          "Popped nails, loose screws or rusted hardware",
+        ],
+        note: "Replacing a stair, a post or framing can need approval from your township or borough. Ask before that work starts.",
+        sources: [
+          { label: "NADRA: Check Your Deck consumer checklist (stairs and railings)", href: "https://www.nadra.org/wp-content/uploads/2023/05/NADRA_DSM_Checklist.pdf" },
+        ],
+      },
+      {
+        heading: "Painted trim in a home built before 1978",
+        body: "Ask about lead before anyone sands, scrapes or cuts old painted trim. EPA warns that renovation work in older homes can easily create dangerous lead dust. Its Renovation, Repair and Painting Rule requires contractors doing covered work in pre-1978 homes to be lead-safe certified. Ask any company you consider to show its certification before it disturbs that paint. If you do not know the age of the house or the paint, say so in your request.",
+        note: "Do not dry sand a sample to see what is underneath.",
+        sources: [
+          { label: "EPA: Lead-Safe Renovations for DIYers", href: "https://epa.gov/lead/renovation-repair-and-painting-program-do-it-yourselfers" },
+        ],
+      },
+      {
+        heading: "What to send for a carpentry estimate",
+        body: "A few photos and a short description make the request much easier to answer. Take photos only from a safe spot, and do not pull trim off to see behind it. Photos show visible conditions and cannot confirm what caused the damage.",
+        checklist: [
+          "A wide photo of the wall, door, window or stairs",
+          "A close-up of the damage, with a tape measure for scale",
+          "About how many feet of trim or how many pieces are involved",
+          "Whether it is inside or outside, painted or stained, and the age of the house if you know it",
+          "Any leak history, or \"unknown\"",
+          "Your town and which repair matters most to you",
+        ],
+      },
+      {
+        heading: "Carpentry and trim repair in Plymouth Meeting, Blue Bell and Skippack",
+        body: "LambertWorks works mainly in Plymouth Meeting, Blue Bell and Skippack. If your home is in another nearby Montgomery County town, include the town in your request and ask about availability. You can put a trim repair on the same list as a drywall patch, a paint touch-up or a deck board and ask for one estimate.",
       },
     ],
   },
